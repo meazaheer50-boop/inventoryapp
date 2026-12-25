@@ -16,10 +16,17 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Build installer and publish it as a release (installed Windows apps update themselves from it)
-        run: npx electron-builder --win nsis --publish always
+      - name: Build installer
+        run: npx electron-builder --win nsis --publish never
+      - name: Publish it as a release (installed Windows apps update themselves from it)
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          ls dist
+          gh release view "$v" >/dev/null 2>&1 || gh release create "$v" --title "$v" --notes "Everafter Inventory $v" --target "$GITHUB_SHA" --latest
+          gh release upload "$v" dist/*.exe dist/*.blockmap dist/latest.yml --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
