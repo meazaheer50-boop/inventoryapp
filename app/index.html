@@ -967,6 +967,7 @@ async function syncNow(manual){
 async function syncRun(manual){
  if(syncing)return;
  if(authOn()&&!SESS()){return}
+ if(authOn()&&deadSess()&&online()){if($("lgn").classList.contains("hide"))gate();updSyn();return}
  if(!CFG.url||!CFG.key){if(manual)say("Add the sync URL and access key in Settings first.");updSyn();return}
  if(!online()){if(manual)say("You are offline. Changes are saved on this device and will sync later.");updSyn();return}
  syncing=true;lastErr="";updSyn();
@@ -998,7 +999,7 @@ async function syncRun(manual){
   if(res.denied){say(res.denied+" change"+(res.denied===1?" was":"s were")+" not saved: your role cannot change those records.");setTimeout(()=>say(""),8000)}
   if(Array.isArray(res.item_list))applyItemList(res.item_list);
   saveMeta("since",res.now);lastSync=Date.now();saveMeta("lastSync",lastSync);
- }catch(e){lastErr=String(e&&e.message||e);if(lastErr==="login required"){ls("ev_auth","1");const ss=SESS();if(ss){ss.token="";delete ss.ph;setSess(ss)}lastErr="";syncing=false;gate("Your session expired. Sign in again (online).");return}}
+ }catch(e){lastErr=String(e&&e.message||e);if(lastErr==="login required"){ls("ev_auth","1");const ss=SESS();if(ss){ss.token="";delete ss.ph;setSess(ss)}lastErr="";syncing=false;updSyn();gate("Please sign in again. Your changes on this device are kept.");return}}
  syncing=false;render();updSyn()}
 
 const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
@@ -1953,8 +1954,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.27.3";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.27.4";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.27.4","26 Dec 2026",["When a login ends, the sign-in window opens again instead of staying on Syncing. Unsent changes are kept"]],
  ["1.27.3","25 Dec 2026",["Repairs on a laptop: the Save and Cancel buttons of the Report repair window are visible again","A photo that cannot be shown gets a plain tile instead of a broken picture","Picklists: a Record return button on the Overview once the items are out","Item page: clearer spacing, and the sync dot is easier to tap on phones"]],
  ["1.27.2","25 Dec 2026",["Item list sheet: a new device can no longer add a second copy of items that already exist","Photos stay linked to their item when the app is open in two tabs"]],
  ["1.27.1","25 Dec 2026",["Add photos: captions written as \"12x name\", \"name 8x\", \"name x2\" or \"name 6\" are matched too","Sync: a brief hiccup on the Google side no longer signs you out in the middle of an upload"]],
@@ -2255,7 +2257,9 @@ function can(mod,lvl){const m=ME();if(!m)return false;if(m.admin)return true;con
 function deny(c){const m=CMOD[c];if(m&&!can(m,"edit")){say("You do not have permission to change this.");setTimeout(()=>say(""),4000);return true}return false}
 async function hashPin(name,pin){const enc=new TextEncoder(),k=await crypto.subtle.importKey("raw",enc.encode(String(pin)),"PBKDF2",false,["deriveBits"]);
  const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:100000,salt:enc.encode("everafter|"+name.trim().toLowerCase())},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function gate(msg){if(authOn()&&!SESS()){$("lgm").innerHTML=msg?`<span class="warn">${esc(msg)}</span>`:"";$("lgn").classList.remove("hide");setTimeout(()=>$("lgu").focus(),50)}else $("lgn").classList.add("hide");applyAccess()}
+/* an ended login (no token, and no offline sign-in waiting to be confirmed) must ask for the password again */
+function deadSess(){const s=SESS();return !!(s&&!s.token&&!s.ph)}
+function gate(msg){if(authOn()&&(!SESS()||(deadSess()&&online()))){if(!msg&&deadSess())msg="Please sign in again. Your changes on this device are kept.";$("lgm").innerHTML=msg?`<span class="warn">${esc(msg)}</span>`:"";$("lgn").classList.remove("hide");setTimeout(()=>$("lgu").focus(),50)}else $("lgn").classList.add("hide");applyAccess()}
 $("flg").onsubmit=async e=>{e.preventDefault();const name=$("lgu").value.trim(),pin=$("lgp").value,m=$("lgm");m.textContent="Checking…";
  let ph;try{ph=await hashPin(name,pin)}catch(x){m.innerHTML='<span class="bad">This browser cannot sign in securely (needs https).</span>';return}
  const key=name.toLowerCase(),uc=UC();
