@@ -1,0 +1,10 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+/version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+/config.json
+  Cache-Control: no-store

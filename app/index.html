@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self' data: file:; media-src 'self' blob: data: mediastream:; connect-src 'self' file: data: blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://meazaheer50-boop.github.io; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self' data: file:; media-src 'self' blob: data: mediastream:; connect-src 'self' file: data: blob: https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://meazaheer50-boop.github.io https://inventory.everafter.mu; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Everafter Inventory</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a211b"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -786,6 +786,18 @@ button.lnk{background:none;border:0;box-shadow:none;color:#8a6420;text-decoratio
 #vlb{z-index:120;background:rgba(0,0,0,.85)}#vlb .vlbx{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(960px,96vw)}
 #vlb video{width:100%;max-height:75vh;background:#000;border-radius:10px}#vlb .vlbc{color:#fff;font-size:14px;text-align:center;white-space:pre-wrap}
 @media(max-width:760px){.evmg{grid-template-columns:repeat(2,1fr);gap:12px}.evmg .pdel{width:26px;height:26px;top:-4px;right:-4px;font-size:16px}.mnr img,.mnr video,.mnr .mnp{width:64px;height:64px}}
+
+/* 1.26.0 */
+.pwb{position:relative;display:block}.pwb input{width:100%;padding-right:46px!important}
+.eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:40px;height:36px;min-height:0!important;padding:0;border:0!important;background:none!important;box-shadow:none!important;display:grid;place-items:center;cursor:pointer;color:var(--mu,#7a6c5d)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.eye.on .sl{display:none}
+#lgfp{margin-top:2px}
+.phrd{width:min(760px,96vw)!important;max-width:none!important;max-height:92vh;display:flex;flex-direction:column;gap:10px;overflow:hidden!important}
+.phrf{flex-wrap:wrap;gap:6px}.phrs{overflow-y:auto;flex:1;min-height:120px;border-top:1px solid var(--line,#e8dccb);border-bottom:1px solid var(--line,#e8dccb)}
+.phrr{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line,#e8dccb)}.phrr>input{flex:0 0 20px;width:20px!important;height:20px!important;min-height:0!important;margin:0}
+.phrt{flex:0 0 76px;height:76px;border-radius:10px;background:#eee4d6;overflow:hidden;display:grid;place-items:center}.phrt img{width:100%;height:100%;object-fit:cover}
+.phrx{flex:1;min-width:0}.phrx input{width:100%}.phrc{font-size:13px;font-weight:600;overflow-wrap:anywhere;margin-bottom:4px}.phrg{font-size:12px;margin-top:3px}
+#ivc1:not(.hide),#ivc2:not(.hide){display:flex;flex-direction:column;gap:12px}#ivc1 .b,#ivc2 .b{width:100%}
 </style></head><body><div class="app"><aside class="sb"><div class="brand"><div class="logo">E</div><div><b id="bn">Everafter Events</b><span>Inventory</span></div></div>
 <nav><button data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg> Home</button><button data-t="stock" class="on"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Inventory</button><button data-t="events"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Events</button><button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> Calendar</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h8M7 12h10M10 18h10"/><path d="M4 3v18"/></svg> Planner</button><button data-t="inv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Invoices</button><button data-t="pl"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg> Picklists</button><button data-t="rp"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg> Repairs</button><button data-t="moves"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg> Movements</button><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></nav></aside>
 <main class="mn"><header class="tb"><button type="button" id="mham" aria-label="Menu"></button><div class="tbt"><h2 id="pt">Inventory</h2><div id="pdt" class="mu"></div></div><div class="tbr"><span id="note" class="msg"></span><button type="button" id="medit" aria-label="Edit"></button><button type="button" id="msrch" aria-label="Search"></button><button type="button" id="mmore" aria-label="More"></button><button class="g" id="syn" type="button" title="Sync now">Sync</button></div></header><div class="bd2">
@@ -794,7 +806,7 @@ button.lnk{background:none;border:0;box-shadow:none;color:#8a6420;text-decoratio
 
 <section id="stock">
  <div class="card flush">
-  <div class="ltb"><div class="lt"><select id="lf"><option value="all">All Items</option><option value="active">Active Items</option><option value="inactive">Inactive Items</option><option value="low">Low stock</option></select><select id="lcat"></select><select id="lsub"></select><input id="q" placeholder="Search name, SKU or category" style="width:260px;max-width:100%"></div><div class="la"><button class="b" data-nw="1" type="button">+ New</button><button class="g" id="im" type="button">Import</button><button class="g" id="ex2" type="button">Export</button><button class="g" id="phm" type="button" title="Choose many photos, or drop them on this page. Files are matched by SKU or item name.">Add photos</button><input id="phm_f" type="file" accept="image/*" multiple hidden><input id="phf" type="file" accept="image/*" hidden></div></div>
+  <div class="ltb"><div class="lt"><select id="lf"><option value="all">All Items</option><option value="active">Active Items</option><option value="inactive">Inactive Items</option><option value="low">Low stock</option></select><select id="lcat"></select><select id="lsub"></select><input id="q" placeholder="Search name, SKU or category" style="width:260px;max-width:100%"></div><div class="la"><button class="b" data-nw="1" type="button">+ New</button><button class="g" id="im" type="button">Import</button><button class="g" id="ex2" type="button">Export</button><button class="g" id="phm" type="button" title="Choose many photos, or a WhatsApp chat export (.zip). They are matched by caption, SKU or item name, and you check them before they are added.">Add photos</button><input id="phm_f" type="file" accept="image/*,.zip,application/zip" multiple hidden><input id="phf" type="file" accept="image/*" hidden></div></div>
   <div class="sc"><table><thead><tr><th>Name</th><th>SKU</th><th>Category</th><th class="n">Rate</th><th class="n">Stock on hand</th><th class="n">In warehouse</th><th class="n" title="In warehouse minus pieces reserved by upcoming events">Free to book</th><th class="n">Reorder level</th></tr></thead><tbody id="st"></tbody></table></div>
  </div>
  <div class="card hide" id="imc"><h3>Import items from CSV</h3><p class="mu" style="font-size:13px;margin-top:0">Items can also come from your Google Sheet automatically: put them in a tab called <b>item_list</b> and they are imported on every sync.</p>
@@ -906,8 +918,10 @@ function blobUrl(mime,b64){try{const bin=atob(b64),u=new Uint8Array(bin.length);
 const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("Could not read the image"));r.readAsDataURL(b)});
 async function uploadPhoto(file){const b64=await blobB64(await shrink(file)),id="tmp_"+rid();await idbp(tx("photos","readwrite").put({id,mime:"image/jpeg",b64,pending:1}));PH[id]=blobUrl("image/jpeg",b64);return id}
 var VH={};
-function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);loadPhoto(id)}return""}
-async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;render()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
+function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phPump()}return""}
+const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
+function phPaint(){if(!phT)phT=setTimeout(()=>{phT=0;render()},200)}
+async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
 async function api(body){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();if(j.error)throw new Error(j.error==="unauthorized"?"Wrong access key":j.error);return j}
 const schedSync=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),2500);updSyn()};
 async function updSyn(){const b=$("syn");if(!b||!idb)return;
@@ -923,9 +937,10 @@ async function syncNow(manual){
  syncing=true;lastErr="";updSyn();
  try{
   {const ss=SESS();if(ss&&!ss.token&&ss.ph){const r=await api({action:"login",name:ss.name,ph:ss.ph});if(r.ok){ss.token=r.token;delete ss.ph;ss.role=r.user.role;ss.rsnap=r.user.roleData;setSess(ss)}else{setSess(null);throw new Error("login required")}}}
+  let phW="";
   for(const p of (await idbp(tx("photos").getAll())).filter(x=>x.pending)){
-   let r;if(p.blob){try{r=await uploadVideo(p)}catch(x){lastWarn="A video could not be uploaded yet ("+String(x&&x.message||x).slice(0,100)+"). It stays on this device and is retried on the next sync.";say("");continue}}
-   else r=await api({action:"photo_put",b64:p.b64,mime:p.mime,name:p.id});
+   let r;if(p.blob){try{r=await uploadVideo(p)}catch(x){phW="A video could not be uploaded yet ("+String(x&&x.message||x).slice(0,100)+"). It stays on this device and is retried on the next sync.";say("");continue}}
+   else try{r=await api({action:"photo_put",b64:p.b64,mime:p.mime,name:p.id})}catch(x){const t=String(x&&x.message||x);if(x instanceof TypeError||/login required|access key|^Server error \d/.test(t))throw x;phW="A photo could not be uploaded ("+t.slice(0,100)+"). It stays on this device and is retried on the next sync.";continue}
    await idbp(tx("photos","readwrite").put(p.blob?{id:r.id,mime:p.mime,blob:p.blob,video:1}:{id:r.id,mime:p.mime,b64:p.b64}));await idbp(tx("photos","readwrite").delete(p.id));
    if(p.blob)VH[r.id]=VH[p.id]||URL.createObjectURL(p.blob);else PH[r.id]=PH[p.id]||blobUrl(p.mime,p.b64);
    for(const [id,it] of Object.entries(S.items))if(it.photo===p.id){const d={...it,photo:r.id};S.items[id]=d;saveRec("items",id,d,0)}
@@ -940,7 +955,7 @@ async function syncNow(manual){
    if(row.deleted)delete S[c][row.id];else S[c][row.id]=row.data}
   for(const r of dirty){const cu=await idbp(tx("rec").get([r.c,r.id]));if(cu&&cu.dirty&&cu.updated===r.updated)await idbp(tx("rec","readwrite").put({...cu,dirty:0}))}
   if(Array.isArray(res.invoices)){const m={};parseInvoices(JSON.stringify(res.invoices)).forEach(v=>{const d={...v};delete d.key;m[v.key]=d});S.invoices=m;saveMeta("invoices",m)}
-  lastWarn=res.item_list_error?"Item list: "+res.item_list_error:(res.item_list===undefined?"Item list: the Google Sheet script has not been updated yet (deploy the new Code.gs as a new version).":"");
+  lastWarn=res.item_list_error?"Item list: "+res.item_list_error:(res.item_list===undefined?"Item list: the Google Sheet script has not been updated yet (deploy the new Code.gs as a new version).":"");if(phW)lastWarn=phW;
   if(res.auth===true&&!authOn())ls("ev_auth","1");
   if(res.auth===false&&authOn()){ls("ev_auth",null);setSess(null)}
   if(res.me){const ss=SESS();if(ss&&(ss.role!==res.me.role)){ss.role=res.me.role;setSess(ss)}}
@@ -1510,12 +1525,60 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.ad
 /* ===== drag and drop photos ===== */
 const normN=s=>String(s||"").toLowerCase().replace(/\.[a-z0-9]{2,5}$/,"").replace(/[^a-z0-9]+/g,"");
 async function setItemPhoto(id,file){const it=S.items[id];if(!it||!file)return false;try{const photo=await uploadPhoto(file);await put("items",id,{...it,photo});logIt(id,"Photo changed","");return true}catch(x){say(x.message||"Could not add that photo");return false}}
-async function bulkPhotos(files){const imgs=[...files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic)$/i.test(f.name));if(!imgs.length){say("No image files found.");return}
- const idx={};for(const [id,it] of Object.entries(S.items)){if(it.sku)idx[normN(it.sku)]=id}const byName={};for(const [id,it] of Object.entries(S.items)){const k=normN(it.name);if(k&&!(k in byName))byName[k]=id}
- let ok=0;const miss=[];
- for(let i=0;i<imgs.length;i++){const f=imgs[i],k=normN(f.name),id=idx[k]||byName[k];say(`Adding photos\u2026 ${i+1} of ${imgs.length}`);
-  if(!id){miss.push(f.name);continue}if(await setItemPhoto(id,f))ok++}
- say(`${ok} photo${ok===1?"":"s"} added.`+(miss.length?` Not matched (${miss.length}): ${miss.slice(0,6).join(", ")}${miss.length>6?"\u2026":""}. Name each file after the item's SKU or name.`:""));setTimeout(()=>say(""),miss.length?20000:6000)}
+const IMGX=/\.(jpe?g|png|webp|gif|heic)$/i;
+/* reads a .zip without loading it all: only the list at the end, then each file when needed */
+async function zipList(f){const tail=new DataView(await f.slice(Math.max(0,f.size-66000)).arrayBuffer());let p=-1;for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){p=i;break}
+ if(p<0)throw new Error("That .zip file could not be read.");const n=tail.getUint16(p+10,true),sz=tail.getUint32(p+12,true),of=tail.getUint32(p+16,true);if(of===0xffffffff||n===0xffff)throw new Error("That export is larger than 4 GB. Export it in smaller parts.");
+ const d=new DataView(await f.slice(of,of+sz).arrayBuffer()),L=[],T=new TextDecoder();let q=0;
+ for(let i=0;i<n&&q+46<=d.byteLength&&d.getUint32(q,true)===0x02014b50;i++){const nl=d.getUint16(q+28,true),xl=d.getUint16(q+30,true),cl=d.getUint16(q+32,true);
+  L.push({name:T.decode(new Uint8Array(d.buffer,q+46,nl)),m:d.getUint16(q+10,true),cs:d.getUint32(q+20,true),us:d.getUint32(q+24,true),of:d.getUint32(q+42,true)});q+=46+nl+xl+cl}
+ return L.map(e=>({...e,base:e.name.split("/").pop(),blob:async type=>{const h=new DataView(await f.slice(e.of,e.of+30).arrayBuffer()),st=e.of+30+h.getUint16(26,true)+h.getUint16(28,true),raw=f.slice(st,st+e.cs);
+  if(e.m===0)return new Blob([raw],{type});if(e.m!==8)throw new Error("Unsupported .zip compression");return new Blob([await new Response(raw.stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()],{type})}}))}
+/* WhatsApp chat text: photo file name -> caption (or the same person's next message when there is no caption) */
+function waCaptions(txt,names){const set=new Map(names.map(n=>[n.toLowerCase(),n])),out={},msgs=[];
+ for(const ln of txt.replace(/[\u200e\u200f\u202a-\u202e]/g,"").split(/\r?\n/)){const m=ln.match(/^\[?(\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{1,4}),?\s+(\d{1,2}[:.]\d{2}[^\-\]]{0,12}?)(?:\]\s*|\s+-\s+)(.*)$/);
+  if(m){const c=m[3].match(/^([^:]{1,60}):\s?([\s\S]*)$/);msgs.push({who:c?c[1]:"",t:c?c[2]:"",sys:!c})}else if(msgs.length)msgs[msgs.length-1].t+="\n"+ln}
+ msgs.forEach(m=>{const hit=(m.t.match(/[^\s<>:]+\.(?:jpe?g|png|webp|gif|heic)/ig)||[]).find(x=>set.has(x.toLowerCase()));if(hit){m.f=set.get(hit.toLowerCase());m.t=m.t.split("\n").map(l=>l.includes(hit)?l.replace(/<[^>]*>/g,"").replace(hit,"").replace(/\([^)]*\)\s*$/,""):l).join(" ").trim()}});
+ msgs.forEach((m,i)=>{if(!m.f)return;let t=m.t,near=false;if(!t){const x=msgs[i+1];if(x&&!x.f&&!x.sys&&x.who===m.who&&x.t.trim().length<=80){t=x.t.trim();near=true}}out[m.f]={t:t.replace(/\s+/g," ").trim(),near,i}});return out}
+const wordsN=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+/* returns {id,sure} : same SKU or same name is sure, a close name is only a suggestion */
+function photoMatcher(){const its=Object.entries(S.items).map(([id,v])=>({id,v,w:wordsN(v.name),n:wordsN(v.name).join(""),k:wordsN(v.sku).join("")}));
+ return cap=>{const w=wordsN(String(cap||"").replace(IMGX,"")),n=w.join("");if(!n)return{};
+  const sk=its.filter(x=>x.k&&(x.k===n||wordsN(cap).join("").includes(x.k)&&x.k.length>=6));if(sk.length===1)return{id:sk[0].id,sure:true};
+  const ex=its.filter(x=>x.n===n);if(ex.length)return{id:(ex.find(x=>!x.v.photo)||ex[0]).id,sure:ex.length===1};
+  let best=null,bs=0;for(const x of its){if(!x.w.length)continue;const hit=x.w.filter(a=>w.some(b=>a===b||(a.length>3&&b.length>3&&(a.startsWith(b)||b.startsWith(a))))).length,sc=2*hit/(x.w.length+w.length);if(sc>bs){bs=sc;best=x}}
+  return best&&bs>=.6?{id:best.id,sure:false}:{}}}
+async function bulkPhotos(files){files=[...files];const L=[];
+ try{for(const f of files){if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){say("Reading "+f.name+"\u2026");const z=await zipList(f),im=z.filter(e=>IMGX.test(e.base)&&!/^STK-/i.test(e.base)&&!e.name.startsWith("__MACOSX")),tx0=z.filter(e=>/\.txt$/i.test(e.base)).sort((a,b)=>b.us-a.us)[0];
+    const cap=tx0?waCaptions(await(await tx0.blob("text/plain")).text(),im.map(e=>e.base)):{};
+    im.forEach(e=>{const c=cap[e.base];L.push({name:e.base,cap:c?c.t:(tx0?"":e.base),near:!!(c&&c.near),ord:c?c.i:-1,get:()=>e.blob(/png$/i.test(e.base)?"image/png":/webp$/i.test(e.base)?"image/webp":"image/jpeg")})})}
+   else if(/^image\//.test(f.type)||IMGX.test(f.name))L.push({name:f.name,cap:f.name,ord:L.length,get:async()=>f})}}
+ catch(x){say(x.message||"Could not read that file");setTimeout(()=>say(""),8000);return}
+ say("");if(!L.length){say("No photos found in what you chose.");setTimeout(()=>say(""),6000);return}
+ const mt=photoMatcher();L.forEach(r=>{const m=mt(r.cap);r.id=m.id||"";r.sure=!!m.sure&&!r.near});
+ const seen=new Set();[...L].sort((a,b)=>(b.sure-a.sure)||(b.ord-a.ord)).forEach(r=>{r.on=!!(r.id&&r.sure&&!seen.has(r.id)&&!S.items[r.id].photo);if(r.id&&r.sure)seen.add(r.id)});
+ L.sort((a,b)=>((b.sure?2:b.id?1:0)-(a.sure?2:a.id?1:0))||(a.ord-b.ord));photoReview(L)}
+function photoReview(L){let ov=$("phr");if(!ov){document.body.insertAdjacentHTML("beforeend",'<div id="phr" class="ov hide"><div class="dlg phrd"></div></div>');ov=$("phr")}
+ const bx=ov.firstElementChild,its=items(),lab=i=>i.name+(i.sku?" \u00b7 "+i.sku:""),byL=new Map(its.map(i=>[lab(i).toLowerCase(),i.id])),urls=[];
+ const tag=r=>{const it=S.items[r.id];return!r.id?'<span class="mu">Choose the item</span>':(r.sure?'<span class="ok">Matched</span>':'<span class="warn">Please check</span>')+(it&&it.photo?' <span class="mu">\u00b7 item already has a photo</span>':"")};
+ bx.innerHTML=`<h3>Match photos to items</h3><p class="mu" style="margin:0;font-size:13px">${L.length} photo${L.length===1?"":"s"} found. Ticked photos are added. Check the ones marked \u201cPlease check\u201d, then press Add.</p>
+  <div class="row phrf"><button class="g" type="button" data-pf="all">All (${L.length})</button><button class="g" type="button" data-pf="sure">Matched (${L.filter(r=>r.sure).length})</button><button class="g" type="button" data-pf="chk">To check (${L.filter(r=>r.id&&!r.sure).length})</button><button class="g" type="button" data-pf="no">No match (${L.filter(r=>!r.id).length})</button></div>
+  <datalist id="phrl">${its.map(i=>`<option value="${esc(lab(i))}">`).join("")}</datalist>
+  <div class="phrs">${L.map((r,i)=>`<div class="phrr" data-i="${i}" data-s="${r.sure?"sure":r.id?"chk":"no"}"><input type="checkbox" aria-label="Add this photo"${r.on?" checked":""}><span class="phrt" data-t="${i}"></span><div class="phrx"><div class="phrc">${r.cap?esc(r.cap):'<span class="mu">No caption</span>'}</div><input list="phrl" placeholder="Search item name or SKU" aria-label="Item" value="${r.id?esc(lab({...S.items[r.id]})):""}"><div class="phrg">${tag(r)}</div></div></div>`).join("")}</div>
+  <div id="phrm" class="msg"></div><div class="row"><button class="b" type="button" id="phrgo"></button><button class="g" type="button" id="phrcx">Cancel</button></div>`;
+ const cnt=()=>{const n=L.filter(r=>r.on&&r.id).length;$("phrgo").textContent=n?`Add ${n} photo${n===1?"":"s"}`:"Add photos";$("phrgo").disabled=!n};cnt();
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);try{const u=URL.createObjectURL(await L[+e.target.dataset.t].get());urls.push(u);e.target.innerHTML=`<img src="${u}" alt="">`}catch(x){e.target.textContent="!"}}),{root:bx.querySelector(".phrs"),rootMargin:"300px"});bx.querySelectorAll(".phrt").forEach(t=>io.observe(t));
+ const close=()=>{io.disconnect();ov.classList.add("hide");bx.innerHTML="";setTimeout(()=>urls.forEach(u=>URL.revokeObjectURL(u)),500)};
+ bx.onchange=e=>{const w=e.target.closest(".phrr");if(!w)return;const r=L[+w.dataset.i],cb=w.querySelector("input[type=checkbox]");
+  if(e.target===cb){r.on=cb.checked;if(r.on&&!r.id){r.on=cb.checked=false;w.querySelector("input[list]").focus()}}
+  else{r.id=byL.get(e.target.value.trim().toLowerCase())||"";r.sure=!!r.id;r.on=!!r.id;cb.checked=r.on;w.querySelector(".phrg").innerHTML=e.target.value.trim()&&!r.id?'<span class="bad">Pick an item from the list</span>':tag(r)}
+  if(r.on)L.forEach((x,j)=>{if(x!==r&&x.on&&x.id===r.id){x.on=false;const o=bx.querySelector(`.phrr[data-i="${j}"] input[type=checkbox]`);if(o)o.checked=false}});cnt()};
+ bx.onclick=async e=>{const f=e.target.dataset&&e.target.dataset.pf;if(f){bx.querySelectorAll(".phrr").forEach(w=>w.style.display=f==="all"||w.dataset.s===f?"":"none");return}
+  if(e.target.id==="phrcx"){if(e.target.dataset.run)e.target.dataset.stop="1";else close();return}
+  if(e.target.id!=="phrgo")return;const go=L.filter(r=>r.on&&r.id),cx=$("phrcx");$("phrgo").disabled=true;cx.dataset.run="1";cx.textContent="Stop";let ok=0;const bad=[];
+  for(let i=0;i<go.length&&!cx.dataset.stop;i++){$("phrm").textContent=`Adding photo ${i+1} of ${go.length}\u2026`;try{if(await setItemPhoto(go[i].id,await go[i].get()))ok++;else bad.push(go[i].name)}catch(x){bad.push(go[i].name)}}
+  close();say(`${ok} photo${ok===1?"":"s"} added.`+(bad.length?` ${bad.length} could not be read: ${bad.slice(0,4).join(", ")}.`:""));setTimeout(()=>say(""),bad.length?15000:6000)};
+ ov.classList.remove("hide")}
 {let dc=0;const hasF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes("Files");
  document.addEventListener("dragenter",e=>{if(hasF(e)){dc++;document.body.classList.add("dragf")}});
  document.addEventListener("dragleave",e=>{if(hasF(e)){dc=Math.max(0,dc-1);if(!dc)document.body.classList.remove("dragf")}});
@@ -1838,8 +1901,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.25.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.26.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.26.0","25 Dec 2026",["Sign in: show password button on every password box, and Forgot password (emails a one-time link; needs the new Code.gs)","Add photos: choose many photos or a whole WhatsApp chat export (.zip). Captions are matched to your items and you check them before adding","Photos load faster on a new device, and one refused photo no longer stops the whole sync","The app now lives at inventory.everafter.mu (the old address still works)","Windows app: updates itself from now on, and is better protected"]],
  ["1.25.0","16 Nov 2026",["Event details: a Videos section (record or choose a video, up to 150 MB; it uploads to Google Drive on the next sync and plays in the app)","Every photo and video needs a note explaining it; notes show under each one and can be edited","Plan from event: no more Invoice due milestone, and Collect from the venue and Return to the warehouse are now separate tasks","Update Code.gs for videos"]],
  ["1.24.0","14 Nov 2026",["Security update: sign-in locks for 15 minutes after 5 wrong passwords, changing a password signs out other devices, new passwords need at least 8 characters, the offline sign-in cache no longer keeps the password hash, stricter content rules for the web page, and the Android app is now a release build (no debugging, no backups of its data). Update Code.gs to switch on the server part"]],
  ["1.23.1","11 Nov 2026",["Users and roles: the Sign-up choice no longer squeezes its text into a thin column on phones"]],
@@ -1920,10 +1984,10 @@ function renderVer(){$("vcur").textContent="Version "+APP_VERSION;const L=verAll
  $("vlog").innerHTML=L.map(c=>`<div style="margin-bottom:10px"><b>${c[0]}</b> <span class="mu">${c[1]}${c[0]===APP_VERSION?" \u00b7 installed":""}</span><ul style="margin:4px 0 0;padding-left:20px">${c[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")+(CHANGES.length>3?`<button class="g" type="button" data-verall="1">${verAll?"Show fewer":"Show older versions ("+(CHANGES.length-3)+")"}</button>`:"");$("vlog").style.maxHeight=verAll?"420px":"";$("vlog").style.overflowY=verAll?"auto":""}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-verall]")){verAll=!verAll;renderVer()}});
 async function checkVer(manual){const st=$("vst");if(manual)st.textContent="Checking\u2026";
- try{const SITE="https://meazaheer50-boop.github.io/inventoryapp/",web=/github\.io$/.test(location.hostname),ua=navigator.userAgent,app=/Electron/i.test(ua)?"exe":(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||/; wv\)/i.test(ua)?"apk":"";
+ try{const SITE="https://inventory.everafter.mu/",DL="https://meazaheer50-boop.github.io/inventoryapp/downloads/",ua=navigator.userAgent,app=/Electron/i.test(ua)?"exe":(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||/; wv\)/i.test(ua)?"apk":"",web=!app&&/^http/.test(location.protocol);
   const r=await fetch((web?"":SITE)+"version.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json(),n=String(j.version||"");
   const nv=v=>String(v).split(".").map(x=>parseInt(x)||0),newer=(a,b)=>{const x=nv(a),y=nv(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
-  if(n&&newer(n,APP_VERSION)){const dl=app?` <a href="${SITE}downloads/${app==="apk"?"everafter-inventory.apk":"everafter-inventory-setup.exe"}" target="_blank" rel="noopener"><b>Download ${app==="apk"?"the new APK":"the new installer"}</b></a>`:"";st.innerHTML='<span class="warn">Version '+esc(n)+' is available.</span>'+dl;if(!app)$("vrel").classList.remove("hide");say("A new version ("+n+") is available. See Settings.")}
+  if(n&&newer(n,APP_VERSION)){const dl=app?` <a href="${DL}${app==="apk"?"everafter-inventory.apk":"everafter-inventory-setup.exe"}" target="_blank" rel="noopener"><b>Download ${app==="apk"?"the new APK":"the new installer"}</b></a>`:"";st.innerHTML='<span class="warn">Version '+esc(n)+' is available.</span>'+dl;if(!app)$("vrel").classList.remove("hide");say("A new version ("+n+") is available. See Settings.")}
   else{st.innerHTML='<span class="ok">You have the latest version.</span>';$("vrel").classList.add("hide")}}
  catch(e){st.textContent=manual?"Could not check (offline, or this copy cannot reach the website).":""}}
 $("vchk").onclick=()=>checkVer(true);
@@ -2438,7 +2502,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  const say2=h=>{$("ivm").innerHTML=h};
  async function check(raw){inv=parse(raw);if(!inv){say2('<span class="bad">That code does not look right. Copy the whole code from the email.</span>');return false}
   say2("Checking the invitation…");try{const r=await post(inv.s,{action:"invite_info",token:inv.t});if(!r.ok)throw new Error(r.error||"Invitation not valid");info=r;
-   $("ivh").textContent="Welcome, "+r.name;$("ivi").textContent="You were invited as "+(r.roleName||"a team member")+". Choose a password to finish creating your account.";$("ivc1").classList.add("hide");$("ivc2").classList.remove("hide");say2("");setTimeout(()=>$("ivp").focus(),50);return true}
+   $("ivh").textContent=r.reset?"Set a new password":"Welcome, "+r.name;$("ivgo").textContent=r.reset?"Save new password":"Create my account";$("ivi").textContent=r.reset?"For "+r.name+(r.email?" ("+r.email+")":"")+". Your other devices will need to sign in again.":"You were invited as "+(r.roleName||"a team member")+". Choose a password to finish creating your account.";$("ivc1").classList.add("hide");$("ivc2").classList.remove("hide");say2("");setTimeout(()=>$("ivp").focus(),50);return true}
   catch(x){say2(`<span class="bad">${esc(String(x.message||x))}</span>`);$("ivc1").classList.remove("hide");$("ivc2").classList.add("hide");return false}}
  window.ivOpen=async raw=>{inv=null;info=null;$("ivh").textContent="Join with an invitation";$("ivi").textContent="";$("ivcode").value="";$("ivp").value="";$("ivp2").value="";say2("");$("ivc1").classList.remove("hide");$("ivc2").classList.add("hide");ov.classList.remove("hide");if(raw){await check(raw)}else setTimeout(()=>$("ivcode").focus(),50)};
  $("ivnext").onclick=()=>check($("ivcode").value);
@@ -2446,12 +2510,12 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  $("ivcx").onclick=()=>{ov.classList.add("hide");try{if(/[?&]invite=/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}};
  $("fiv").onsubmit=async e=>{e.preventDefault();if(!inv||!info)return;const pin=$("ivp").value;
   if(pin.length<8){say2('<span class="bad">The password needs at least 8 characters.</span>');return}if(pin!==$("ivp2").value){say2('<span class="bad">The two passwords are different.</span>');return}
-  say2("Creating your account…");$("ivgo").disabled=true;
+  say2(info.reset?"Saving…":"Creating your account…");$("ivgo").disabled=true;
   try{let ph;try{ph=await hashPin(info.name,pin)}catch(x){throw new Error("This browser cannot create the account securely (it needs https).")}
    const r=await post(inv.s,{action:"invite_accept",token:inv.t,ph});if(!r.ok)throw new Error(r.error||"Failed");
    ls("ev_url",inv.s);ls("ev_key",r.key);ls("ev_auth","1");const uc=UC();uc[info.name.toLowerCase()]={id:r.user.id,name:r.user.name,role:r.user.role,rsnap:r.user.roleData,oh:await offH(ph)};ls("ev_ucache",JSON.stringify(uc));
    setSess({uid:r.user.id,name:r.user.name,role:r.user.role,rsnap:r.user.roleData,token:r.token});
-   say2('<span class="ok">Your account is ready. Opening the app…</span>');setTimeout(()=>location.replace(location.pathname),700)}
+   say2(`<span class="ok">${info.reset?"Password saved":"Your account is ready"}. Opening the app…</span>`);setTimeout(()=>location.replace(location.pathname),700)}
   catch(x){say2(`<span class="bad">${esc(String(x.message||x))}</span>`);$("ivgo").disabled=false}};
  // entry points: the link, a button on the sign-in screen, Settings and the home screen
  try{const q=new URLSearchParams(location.search).get("invite");if(q)setTimeout(()=>ivOpen(q),300)}catch(e){}
@@ -2638,4 +2702,17 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matche
 
 /* ===== 1.24.0 security: the offline sign-in cache keeps a one-way check value, never the password hash ===== */
 (async()=>{try{const uc=UC();let ch=false;for(const k in uc){if(uc[k]&&uc[k].ph){uc[k].oh=await offH(uc[k].ph);delete uc[k].ph;ch=true}}if(ch)ls("ev_ucache",JSON.stringify(uc))}catch(e){}})();
+
+/* ===== 1.26.0 show password button on every password box ===== */
+{const EY='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg>';
+ const add=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye="1";const w=document.createElement("span");w.className="pwb";i.parentNode.insertBefore(w,i);w.appendChild(i);w.insertAdjacentHTML("beforeend",`<button type="button" class="eye" aria-label="Show password" title="Show password">${EY}</button>`)});
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".eye");if(!b)return;e.preventDefault();const i=b.parentNode.querySelector("input"),on=i.type==="password";i.type=on?"text":"password";b.classList.toggle("on",on);const t=on?"Hide password":"Show password";b.title=t;b.setAttribute("aria-label",t);i.focus()});
+ document.addEventListener("submit",e=>{if(e.target.querySelectorAll)e.target.querySelectorAll(".eye.on").forEach(b=>{b.classList.remove("on");b.parentNode.querySelector("input").type="password"})},true);
+ let t=0;new MutationObserver(()=>{if(!t)t=setTimeout(()=>{t=0;add()},30)}).observe(document.body,{childList:true,subtree:true});add()}
+/* ===== 1.26.0 forgot password: the server emails a one-time link ===== */
+{const f=document.getElementById("flg");if(f){f.querySelector("button.b").insertAdjacentHTML("afterend",'<button class="lnk" type="button" id="lgfp">Forgot password?</button>');
+ document.getElementById("lgfp").onclick=async e=>{const m=$("lgm"),u=$("lgu"),v=u.value.trim(),b=e.currentTarget,bad=t=>{m.innerHTML=`<span class="bad">${esc(t)}</span>`};
+  if(!v){bad("Type your email above first, then tap Forgot password.");u.focus();return}if(!online()){bad("You are offline. Go online to reset your password.");return}
+  b.disabled=true;m.textContent="Sending\u2026";try{await api({action:"forgot",email:v});m.innerHTML='<span class="ok">If that email has an account, a link to set a new password is on its way. It works for 1 hour. Check spam too.</span>'}
+  catch(x){const t=String(x&&x.message||x);bad(t==="login required"?"Password reset is not switched on yet: the administrator must update the Google Sheet script (Code.gs).":x instanceof TypeError?"Could not reach the server.":t)}b.disabled=false}}}
 </script></body></html>

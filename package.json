@@ -1,7 +1,7 @@
 {
   "name": "everafter-inventory",
   "productName": "Everafter Inventory",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "Inventory, rentals, picklists and repairs for Everafter Events",
   "main": "main.js",
   "author": "Everafter Events",
@@ -22,10 +22,44 @@
   "build": {
     "appId": "mu.everafter.inventory",
     "productName": "Everafter Inventory",
-    "files": ["main.js", "app/**/*", "build/icon.png"],
-    "directories": { "buildResources": "build" },
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "perMachine": false },
-    "publish": [{ "provider": "github" }]
+    "files": [
+      "main.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "releaseType": "release"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
   }
 }

@@ -16,8 +16,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Build installer (and publish it when this run was started by a version tag)
-        run: npx electron-builder --win nsis --publish ${{ startsWith(github.ref, 'refs/tags/') && 'always' || 'never' }}
+      - name: Build installer and publish it as a release (installed Windows apps update themselves from it)
+        run: npx electron-builder --win nsis --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
