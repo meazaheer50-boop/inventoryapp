@@ -933,7 +933,7 @@ var VH={};
 function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phPump()}return""}
 const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
 function phPaint(){if(!phT)phT=setTimeout(()=>{phT=0;render()},200)}
-async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
+async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(p&&p.to){phBusy.delete(id);await photoMoves();return}if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
 async function api(body,n=0){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();
  /* the server can also answer "login required" when Google Sheets was briefly busy: try again before signing anyone out */
  if(j.error==="login required"&&n<2&&(SESS()||{}).token&&body.action!=="forgot"){await new Promise(z=>setTimeout(z,2000*(n+1)));return api(body,n+1)}
@@ -945,7 +945,18 @@ async function updSyn(){const b=$("syn");if(!b||!idb)return;
  b.textContent=t;b.style.color=bad?"var(--bad)":"";
  const s=$("cfs");if(s)s.innerHTML=(lastWarn&&!lastErr?`<span class="warn">${esc(lastWarn)}</span><br>`:"")+(lastErr?`<span class="bad">${esc(lastErr)}</span>`:CFG.url?`${online()?"Online":"Offline"}. ${n} change${n===1?"":"s"} waiting to sync.${lastSync?" Last sync "+new Date(lastSync).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"Not connected yet.")}
 let S0full=0;
+/* a photo can be uploaded by another tab of the same browser: rows {id:tmp,to:real} tell this tab which id the photo got */
+async function photoMoves(){const mv=new Map((await idbp(tx("photos").getAll())).filter(p=>p.to).map(p=>[p.id,p.to]));if(!mv.size)return;const f=x=>mv.get(x)||x,h=a=>(a||[]).some(x=>mv.has(x));let n=0;
+ const sv=(c,id,d)=>{S[c][id]=d;saveRec(c,id,d,0);n++};
+ for(const [id,it] of Object.entries(S.items))if(mv.has(it.photo))sv("items",id,{...it,photo:f(it.photo)});
+ for(const [id,ev] of Object.entries(S.events))if(h(ev.photos)||h(ev.videos)){const mn={};for(const k in ev.mnotes||{})mn[f(k)]=ev.mnotes[k];sv("events",id,{...ev,photos:(ev.photos||[]).map(f),videos:(ev.videos||[]).map(f),mnotes:mn})}
+ for(const [id,rp] of Object.entries(S.repairs))if(h(rp.photos))sv("repairs",id,{...rp,photos:rp.photos.map(f)});
+ if(n){await new Promise(z=>setTimeout(z,60));render()}}
 async function syncNow(manual){
+ if(syncing)return;
+ if(!navigator.locks)return syncRun(manual);
+ return navigator.locks.request("ev_sync",{ifAvailable:!manual},l=>l?syncRun(manual):(schedSync(),null))}
+async function syncRun(manual){
  if(syncing)return;
  if(authOn()&&!SESS()){return}
  if(!CFG.url||!CFG.key){if(manual)say("Add the sync URL and access key in Settings first.");updSyn();return}
@@ -953,11 +964,12 @@ async function syncNow(manual){
  syncing=true;lastErr="";updSyn();
  try{
   {const ss=SESS();if(ss&&!ss.token&&ss.ph){const r=await api({action:"login",name:ss.name,ph:ss.ph});if(r.ok){ss.token=r.token;delete ss.ph;ss.role=r.user.role;ss.rsnap=r.user.roleData;setSess(ss)}else{setSess(null);throw new Error("login required")}}}
+  await photoMoves();
   let phW="";
   for(const p of (await idbp(tx("photos").getAll())).filter(x=>x.pending)){
    let r;if(p.blob){try{r=await uploadVideo(p)}catch(x){phW="A video could not be uploaded yet ("+String(x&&x.message||x).slice(0,100)+"). It stays on this device and is retried on the next sync.";say("");continue}}
    else try{r=await api({action:"photo_put",b64:p.b64,mime:p.mime,name:p.id})}catch(x){const t=String(x&&x.message||x);if(x instanceof TypeError||/login required|access key|^Server error \d/.test(t))throw x;phW="A photo could not be uploaded ("+t.slice(0,100)+"). It stays on this device and is retried on the next sync.";continue}
-   await idbp(tx("photos","readwrite").put(p.blob?{id:r.id,mime:p.mime,blob:p.blob,video:1}:{id:r.id,mime:p.mime,b64:p.b64}));await idbp(tx("photos","readwrite").delete(p.id));
+   await idbp(tx("photos","readwrite").put(p.blob?{id:r.id,mime:p.mime,blob:p.blob,video:1}:{id:r.id,mime:p.mime,b64:p.b64}));await idbp(tx("photos","readwrite").put({id:p.id,to:r.id}));
    if(p.blob)VH[r.id]=VH[p.id]||URL.createObjectURL(p.blob);else PH[r.id]=PH[p.id]||blobUrl(p.mime,p.b64);
    for(const [id,it] of Object.entries(S.items))if(it.photo===p.id){const d={...it,photo:r.id};S.items[id]=d;saveRec("items",id,d,0)}
    for(const [id,ev] of Object.entries(S.events))if((ev.photos||[]).includes(p.id)||(ev.videos||[]).includes(p.id)){const sw=x=>x===p.id?r.id:x,mn={...(ev.mnotes||{})};if(p.id in mn){mn[r.id]=mn[p.id];delete mn[p.id]}const d={...ev,photos:(ev.photos||[]).map(sw),videos:(ev.videos||[]).map(sw),mnotes:mn};S.events[id]=d;saveRec("events",id,d,0)}
@@ -1935,7 +1947,7 @@ $("fev").onsubmit=async e=>{e.preventDefault();
 
 const APP_VERSION="1.27.2";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
- ["1.27.2","25 Dec 2026",["Item list sheet: a new device can no longer add a second copy of items that already exist"]],
+ ["1.27.2","25 Dec 2026",["Item list sheet: a new device can no longer add a second copy of items that already exist","Photos stay linked to their item when the app is open in two tabs"]],
  ["1.27.1","25 Dec 2026",["Add photos: captions written as \"12x name\", \"name 8x\", \"name x2\" or \"name 6\" are matched too","Sync: a brief hiccup on the Google side no longer signs you out in the middle of an upload"]],
  ["1.27.0","25 Dec 2026",["Home: a Needs attention list shows pieces not returned after an event, events without enough stock, and tasks past their end date","Events: running and upcoming events come first, finished ones after","Items: new Without photo filter, and shorter rows on the phone","Add photos: captions like \"name - 11\" are matched, and the number tells apart items with the same name","Invoices: a note when Zoho Books says paid but the balance was not updated"]],
  ["1.26.0","25 Dec 2026",["Sign in: show password button on every password box, and Forgot password (emails a one-time link; needs the new Code.gs)","Add photos: choose many photos or a whole WhatsApp chat export (.zip). Captions are matched to your items and you check them before adding","Photos load faster on a new device, and one refused photo no longer stops the whole sync","The app now lives at inventory.everafter.mu (the old address still works)","Windows app: updates itself from now on, and is better protected"]],
