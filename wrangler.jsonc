@@ -1,0 +1,9 @@
+// Cloudflare: publishes the app/ folder on every push to main, at https://app.everafter.mu
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "inventoryapp",
+  "compatibility_date": "2026-11-04",
+  "workers_dev": true,
+  "assets": { "directory": "app" },
+  "routes": [{ "pattern": "app.everafter.mu", "custom_domain": true }]
+}
