@@ -944,6 +944,7 @@ async function updSyn(){const b=$("syn");if(!b||!idb)return;
  if(syncing)t="Syncing\u2026";else if(!CFG.url)t="Not connected";else if(!online())t="Offline"+(n?" \u00b7 "+n+" pending":"");else if(lastErr){t="Sync failed";bad=true}else t=n?"Sync \u00b7 "+n+" pending":(lastSync?"Synced "+new Date(lastSync).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Sync");
  b.textContent=t;b.style.color=bad?"var(--bad)":"";
  const s=$("cfs");if(s)s.innerHTML=(lastWarn&&!lastErr?`<span class="warn">${esc(lastWarn)}</span><br>`:"")+(lastErr?`<span class="bad">${esc(lastErr)}</span>`:CFG.url?`${online()?"Online":"Offline"}. ${n} change${n===1?"":"s"} waiting to sync.${lastSync?" Last sync "+new Date(lastSync).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"Not connected yet.")}
+let S0full=0;
 async function syncNow(manual){
  if(syncing)return;
  if(authOn()&&!SESS()){return}
@@ -963,7 +964,7 @@ async function syncNow(manual){
    for(const [id,rp] of Object.entries(S.repairs))if((rp.photos||[]).includes(p.id)){const d={...rp,photos:rp.photos.map(x=>x===p.id?r.id:x)};S.repairs[id]=d;saveRec("repairs",id,d,0)}}
   const dirty=(await idbp(tx("rec").getAll())).filter(r=>r.dirty),changes={};
   dirty.forEach(r=>{(changes[r.c]=changes[r.c]||[]).push({id:r.id,updated:r.updated,deleted:!!r.deleted,data:r.data})});
-  const res=await api({action:"sync",since:(await getMeta("since"))||0,changes});
+  const full=S0full;S0full=0;let res;try{res=await api({action:"sync",since:full?0:(await getMeta("since"))||0,changes})}catch(x){S0full=full;throw x}
   for(const c of ["items","events","movements","itemlog","settings","picklists","repairs","filters","tasks","resources","roles","invdel"])for(const row of (res[c]||[])){
    const loc=await idbp(tx("rec").get([c,row.id]));if(loc&&loc.dirty&&loc.updated>row.updated)continue;
    await idbp(tx("rec","readwrite").put({c,id:row.id,updated:row.updated,deleted:row.deleted?1:0,data:row.data,dirty:0}));
@@ -1932,8 +1933,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.27.1";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.27.2";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.27.2","25 Dec 2026",["Item list sheet: a new device can no longer add a second copy of items that already exist"]],
  ["1.27.1","25 Dec 2026",["Add photos: captions written as \"12x name\", \"name 8x\", \"name x2\" or \"name 6\" are matched too","Sync: a brief hiccup on the Google side no longer signs you out in the middle of an upload"]],
  ["1.27.0","25 Dec 2026",["Home: a Needs attention list shows pieces not returned after an event, events without enough stock, and tasks past their end date","Events: running and upcoming events come first, finished ones after","Items: new Without photo filter, and shorter rows on the phone","Add photos: captions like \"name - 11\" are matched, and the number tells apart items with the same name","Invoices: a note when Zoho Books says paid but the balance was not updated"]],
  ["1.26.0","25 Dec 2026",["Sign in: show password button on every password box, and Forgot password (emails a one-time link; needs the new Code.gs)","Add photos: choose many photos or a whole WhatsApp chat export (.zip). Captions are matched to your items and you check them before adding","Photos load faster on a new device, and one refused photo no longer stops the whole sync","The app now lives at inventory.everafter.mu (the old address still works)","Windows app: updates itself from now on, and is better protected"]],
@@ -2125,21 +2127,27 @@ $("pmgr").addEventListener("click",e=>{const b=e.target.closest("[data-prd]");if
 const _rp=render;render=function(){_rp.apply(this,arguments);if(!$("pmgr").classList.contains("hide")&&!document.activeElement.closest("#fpr"))renderMgr()};
 
 /* ===== Item list sheet (tab "item_list" in the Google Sheet) -> items ===== */
+/* An item that is only in the sheet is added after a second, full download confirms this device is not simply missing it.
+   Its id comes from the SKU, so two devices adding the same row make one item, never two. */
+let ilAsk=0;
+const ilId=(sku,name)=>{const t=(sku?"s:"+sku:"n:"+name).toLowerCase();let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return"il"+a.toString(36)+b.toString(36)};
 function applyItemList(rows){
  const g=(o,...k)=>{for(const x of k)if(o[x]!==undefined&&String(o[x]).trim()!=="")return String(o[x]).trim();return""};
  const byKey={};Object.entries(S.items).forEach(([id,v])=>{if(v.sku)byKey["s:"+v.sku.toLowerCase()]=id;byKey["n:"+v.name.toLowerCase()]=id});
- let add=0,upd=0;
+ let add=0,upd=0,held=0;const okAdd=ilAsk===1;
  for(const o of rows){const hasRef=["ref_on_whatapp","ref_on_whatsapp","ref"].some(k=>k in o),name=hasRef?g(o,"ref_on_whatapp","ref_on_whatsapp","ref"):g(o,"name","item","item_name","product");if(!name)continue;
   const sku=g(o,"sku","code","item_code"),cat=g(o,"category","type","group"),qs=g(o,"quantity","qty","total","stock","stock_on_hand","opening_stock"),ps=g(o,"price","rate","rental_price","unit_price"),unit=g(o,"unit","uom"),desc=g(o,"description","desc","notes"),rs=g(o,"reorder_level","reorder","reorder_point"),sub=g(o,"sub_category","subcategory","sub_type");
   const snap=JSON.stringify([name,sku,cat,qs,ps,unit,desc,rs,sub]),ex0=sku?byKey["s:"+sku.toLowerCase()]:null,nm=byKey["n:"+name.toLowerCase()],id=ex0||((!sku||(nm&&!S.items[nm].sku))?nm:null),ex=id?S.items[id]:null;
   if(ex&&ex.sh===snap)continue;
+  if(!ex&&!okAdd){held++;continue}
   const q=qs!==""?Math.max(0,Math.round(parseFloat(qs.replace(/[^\d.\-]/g,""))||0)):null,d={...(ex||{}),name};
   if(sku)d.sku=sku;if(cat)d.category=cat;if(sub)d.subcategory=sub;if(unit)d.unit=unit;if(desc)d.description=desc;
   if(ps!=="")d.price=parseFloat(ps.replace(/[^\d.]/g,""))||0;if(rs!=="")d.reorder=parseInt(rs)||0;
   if(!ex){d.total=q==null?0:q;d.category=d.category||"";d.active=true;d.created=Date.now();add++}
   else{if(q!=null&&q!==ex.sq)d.total=q;upd++}
   if(q!=null)d.sq=q;d.sh=snap;
-  const nid=id||rid();S.items[nid]=d;saveRec("items",nid,d,0);byKey["n:"+name.toLowerCase()]=nid;if(sku)byKey["s:"+sku.toLowerCase()]=nid}
+  let nid=id||ilId(sku,name);if(!id&&S.items[nid])nid=rid();S.items[nid]=d;saveRec("items",nid,d,0);byKey["n:"+name.toLowerCase()]=nid;if(sku)byKey["s:"+sku.toLowerCase()]=nid}
+ if(held){ilAsk=1;S0full=1;schedSync()}else ilAsk=0;
  if(add||upd){render();schedSync();say("Item list sheet: "+add+" added, "+upd+" updated.");setTimeout(()=>say(""),6000)}}
 
 /* ===== Event profile page ===== */
