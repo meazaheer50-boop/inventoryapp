@@ -934,7 +934,10 @@ function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.ad
 const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
 function phPaint(){if(!phT)phT=setTimeout(()=>{phT=0;render()},200)}
 async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
-async function api(body){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();if(j.error)throw new Error(j.error==="unauthorized"?"Wrong access key":j.error);return j}
+async function api(body,n=0){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();
+ /* the server can also answer "login required" when Google Sheets was briefly busy: try again before signing anyone out */
+ if(j.error==="login required"&&n<2&&(SESS()||{}).token&&body.action!=="forgot"){await new Promise(z=>setTimeout(z,2000*(n+1)));return api(body,n+1)}
+ if(j.error)throw new Error(j.error==="unauthorized"?"Wrong access key":j.error);return j}
 const schedSync=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),2500);updSyn()};
 async function updSyn(){const b=$("syn");if(!b||!idb)return;
  const n=(await idbp(tx("rec").getAll())).filter(r=>r.dirty).length+(await idbp(tx("photos").getAll())).filter(p=>p.pending).length;let t,bad=false;
@@ -1572,8 +1575,10 @@ function photoMatcher(){const its=Object.entries(S.items).map(([id,v])=>({id,v,w
   const ex=its.filter(x=>x.n===n);if(ex.length>1&&q!=null){const qx=ex.filter(x=>+x.v.total===q);if(qx.length===1)return{id:qx[0].id,sure:true}}if(ex.length)return{id:(ex.find(x=>!x.v.photo)||ex[0]).id,sure:ex.length===1};
   let best=null,bs=0;for(const x of its){if(!x.w.length)continue;const hit=x.w.filter(a=>w.some(b=>a===b||(a.length>3&&b.length>3&&(a.startsWith(b)||b.startsWith(a))))).length,sc=2*hit/(x.w.length+w.length);if(sc>bs){bs=sc;best=x}}
   return best&&bs>=.6?{id:best.id,sure:false}:{}};
- /* captions are often "name - 11": try the whole caption first, then without the quantity */
- return cap=>{const t=String(cap||"").replace(IMGX,"").trim(),a=one(t),m=t.match(/^(.*\S)\s*(?:[-\u2013\u2014:=]\s*x?|\s[x\u00d7*])\s*(\d{1,4})\s*(?:pcs?|pieces?|units?)?\.?$/i);if(a.sure||!m)return a;const b=one(m[1],+m[2]);return b.id?b:a}}
+ /* captions carry the quantity in many ways ("name - 11", "12x name", "name 8x", "name x2", "name 6"): try the whole caption first, then without it */
+ return cap=>{const t=String(cap||"").replace(IMGX,"").trim(),a=one(t);if(a.sure)return a;
+  const m=t.match(/^(.*\S)\s*(?:[-\u2013\u2014:=]\s*x?|\s[x\u00d7*]?)\s*(\d{1,4})\s*(?:[x\u00d7]|pcs?|pieces?|units?)?\.?$/i),f=t.match(/^(\d{1,4})\s*[x\u00d7*]\s*(\D.*)$/i),b=m?one(m[1],+m[2]):{},c=f?one(f[2],+f[1]):{};
+  return b.sure?b:c.sure?c:b.id?b:c.id?c:a}}
 async function bulkPhotos(files){files=[...files];const L=[];
  try{for(const f of files){if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){say("Reading "+f.name+"\u2026");const z=await zipList(f),im=z.filter(e=>IMGX.test(e.base)&&!/^STK-/i.test(e.base)&&!e.name.startsWith("__MACOSX")),tx0=z.filter(e=>/\.txt$/i.test(e.base)).sort((a,b)=>b.us-a.us)[0];
     const cap=tx0?waCaptions(await(await tx0.blob("text/plain")).text(),im.map(e=>e.base)):{};
@@ -1927,8 +1932,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.27.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.27.1";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.27.1","25 Dec 2026",["Add photos: captions written as \"12x name\", \"name 8x\", \"name x2\" or \"name 6\" are matched too","Sync: a brief hiccup on the Google side no longer signs you out in the middle of an upload"]],
  ["1.27.0","25 Dec 2026",["Home: a Needs attention list shows pieces not returned after an event, events without enough stock, and tasks past their end date","Events: running and upcoming events come first, finished ones after","Items: new Without photo filter, and shorter rows on the phone","Add photos: captions like \"name - 11\" are matched, and the number tells apart items with the same name","Invoices: a note when Zoho Books says paid but the balance was not updated"]],
  ["1.26.0","25 Dec 2026",["Sign in: show password button on every password box, and Forgot password (emails a one-time link; needs the new Code.gs)","Add photos: choose many photos or a whole WhatsApp chat export (.zip). Captions are matched to your items and you check them before adding","Photos load faster on a new device, and one refused photo no longer stops the whole sync","The app now lives at inventory.everafter.mu (the old address still works)","Windows app: updates itself from now on, and is better protected"]],
  ["1.25.0","16 Nov 2026",["Event details: a Videos section (record or choose a video, up to 150 MB; it uploads to Google Drive on the next sync and plays in the app)","Every photo and video needs a note explaining it; notes show under each one and can be edited","Plan from event: no more Invoice due milestone, and Collect from the venue and Return to the warehouse are now separate tasks","Update Code.gs for videos"]],
