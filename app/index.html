@@ -204,7 +204,7 @@ html{scroll-behavior:smooth}
 /* access */
 body[data-ro~="stock"] #stock .b,body[data-ro~="stock"] #item .b,body[data-ro~="stock"] #item .acts,body[data-ro~="stock"] #imc,body[data-ro~="stock"] #im,
 body[data-ro~="events"] #events .b,body[data-ro~="events"] #evd .b,body[data-ro~="events"] #evd .acts,body[data-ro~="events"] #evd form,body[data-ro~="events"] #cal .dummy,
-body[data-ro~="plan"] #plan .b,body[data-ro~="plan"] #pmg,body[data-ro~="plan"] #pgen,
+body[data-ro~="plan"] #plan .b,body[data-ro~="plan"] #tk .la .b,body[data-ro~="plan"] #tk [data-txd],body[data-ro~="plan"] #tk [data-kmv],body[data-ro~="plan"] #txgen,body[data-ro~="plan"] #pmg,body[data-ro~="plan"] #pgen,
 body[data-ro~="inv"] #inv .b,body[data-ro~="inv"] #invi,body[data-ro~="inv"] #invc,
 body[data-ro~="pl"] #pl .b,body[data-ro~="pl"] #pl .acts button.dng,body[data-ro~="pl"] #plE .row,
 body[data-ro~="rp"] #rp .b,body[data-ro~="moves"] #moves .b,body[data-ro~="moves"] #moves form,
@@ -907,8 +907,27 @@ input[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
 }
 #preB .ctof{margin:0 0 16px}#preS .ctof{margin:0}
 @media(max-width:760px){#preB .ctof{margin:14px 14px 0}}
+
+/* 1.31.0 menu groups and tasks */
+.ng{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--sbt);opacity:.55;padding:14px 12px 4px}
+@media(min-width:821px) and (max-height:800px){.sb nav button{padding-top:7px!important;padding-bottom:7px!important}.ng{padding-top:9px;padding-bottom:2px}}
+@media(max-width:820px){.sb nav .ng{display:none}}
+#drawer:not(.open){box-shadow:none}#drawer .dng2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--mu);padding:14px 20px 4px;border-top:1px solid var(--bd);margin-top:6px}#drawer button.dn1{min-height:50px}
+.txs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.txs button{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;text-align:left;font:inherit;color:var(--tx);cursor:pointer}.txs button.on{border-color:var(--ac);background:var(--acs)}.txs b{display:block;font-size:22px;line-height:1.2}.txs span{color:var(--mu);font-size:13px}
+.txh td{background:color-mix(in srgb,var(--bd) 22%,transparent);font-weight:600;font-size:13px;padding-top:8px!important;padding-bottom:8px!important}
+.txr{cursor:pointer}.txt{display:inline-block;vertical-align:middle}.txt b{display:block}.txt small{display:block;color:var(--mu);font-weight:400}.txdn .txt b{text-decoration:line-through;color:var(--mu)}.txr td:last-child{text-align:right;white-space:nowrap}.txd{white-space:nowrap}.txno{padding:22px!important}
+@media(max-width:760px){
+ .txs{gap:8px;padding:12px 14px;margin:0}.txs button{padding:10px 10px;border-radius:12px;min-height:0}.txs b{font-size:19px}.txs span{font-size:11.5px;line-height:1.25;display:block}
+ #tkt tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px!important;align-items:center}#tkt td{display:block!important;padding:0!important;border:0!important;margin:0!important;text-align:left!important;font-size:13.5px;min-width:0!important}#tkt td::before{display:none!important}
+ #tkt .txh{display:block!important;padding:8px 16px!important}#tkt .txh td{background:none}#tkt .txh{background:color-mix(in srgb,var(--bd) 22%,transparent)}
+ #tkt .txr td:nth-child(1){grid-column:1;grid-row:1;font-size:16px;display:flex!important;align-items:center;gap:8px}#tkt .txr td:nth-child(2){grid-column:1;grid-row:2;color:var(--mu)}#tkt .txr td:nth-child(2).mu{display:none!important}
+ #tkt .txr td:nth-child(3){grid-column:1;grid-row:3}#tkt .txr td:nth-child(4){grid-column:1;grid-row:4;color:var(--mu)}
+ #tkt .txr td:nth-child(5){grid-column:2;grid-row:3;justify-self:end}#tkt .txr td:nth-child(6){grid-column:2;grid-row:1/3;justify-self:end}#tkt .txr td:nth-child(6) button{min-height:42px;padding:0 14px}
+ #tkt .txr td:nth-child(4).mu,#tkt .txr td:nth-child(5) .pill.up{display:none!important}#tkt .txr td:nth-child(5){justify-self:end;text-align:right!important}
+ #tk .ltb .lt{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}#tk .ltb .lt #txw{display:block!important;width:auto!important;margin-left:auto;font-size:14px;max-width:46%}
+}
 </style></head><body><div class="app"><aside class="sb"><div class="brand"><div class="logo">E</div><div><b id="bn">Everafter Events</b><span>Inventory</span></div></div>
-<nav><button data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg> Home</button><button data-t="stock" class="on"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Inventory</button><button data-t="cnt"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h3M8.5 16h3M14 11.5l1 1 1.8-2M14 15.5l1 1 1.8-2"/></svg> Stock count</button><button data-t="events"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Events</button><button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> Calendar</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h8M7 12h10M10 18h10"/><path d="M4 3v18"/></svg> Planner</button><button data-t="inv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Invoices</button><button data-t="pl"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg> Picklists</button><button data-t="rp"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg> Repairs</button><button data-t="moves"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg> Movements</button><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></nav></aside>
+<nav><button data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg> Home</button><div class="ng">Stock</div><button data-t="stock" class="on"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Inventory</button><button data-t="cnt"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h3M8.5 16h3M14 11.5l1 1 1.8-2M14 15.5l1 1 1.8-2"/></svg> Stock count</button><button data-t="moves"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg> Movements</button><button data-t="rp"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg> Repairs</button><div class="ng">Events</div><button data-t="events"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Events</button><button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> Calendar</button><button data-t="tk"><svg viewBox="0 0 24 24"><path d="M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5l1.5 1.5 3-3M12 7h8M12 13h8M12 19h8"/></svg> Tasks</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h8M7 12h10M10 18h10"/><path d="M4 3v18"/></svg> Planner</button><button data-t="pl"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg> Picklists</button><div class="ng">Business</div><button data-t="inv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Invoices</button><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></nav></aside>
 <main class="mn"><header class="tb"><button type="button" id="mham" aria-label="Menu"></button><div class="tbt"><h2 id="pt">Inventory</h2><div id="pdt" class="mu"></div></div><div class="tbr"><span id="note" class="msg"></span><button type="button" id="medit" aria-label="Edit"></button><button type="button" id="msrch" aria-label="Search"></button><button type="button" id="mmore" aria-label="More"></button><button class="g" id="syn" type="button" title="Sync now">Sync</button></div></header><div class="bd2">
 
 <section id="home" class="hide"><div id="preB"></div><div id="homec"></div></section>
@@ -955,6 +974,14 @@ input[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
 
 <section id="cal" class="hide">
  <div class="card"><div class="ct"><input id="cs" type="search" placeholder="Search item, client, invoice or date (e.g. Smith, chair, INV-0012, 15/12/2026)" style="flex:1;min-width:220px"></div><div class="ct"><button class="g" data-cn="-1">‹</button><b id="cl"></b><button class="g" data-cn="1">›</button><button class="g" data-ct="1">Today</button><span style="flex:1"></span><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="cinv" checked> Show invoices</label><button class="g" data-cm="month">Month</button><button class="g" data-cm="plan">Planning</button></div><div id="cr"></div><div id="cri"></div><div class="sc" id="cv"></div><p class="mu" style="font-size:12px;margin:8px 0 0">Month: events across the month — tap one to open it. Planning: pieces reserved per item per day; red means more reserved than you own.</p></div>
+</section>
+
+<section id="tk" class="hide">
+ <div class="txs" id="txs"></div>
+ <div class="card flush">
+  <div class="ltb"><div class="lt"><select id="txf" aria-label="Show tasks"><option value="open">Open tasks</option><option value="late">Late</option><option value="today">Due today</option><option value="week">Next 7 days</option><option value="done">Done</option><option value="all">All tasks</option></select><select id="txw" aria-label="Assigned to"></select><input id="txq" type="search" placeholder="Search task, event or person" style="width:240px;max-width:100%"></div><div class="la"><button class="g" id="txgen" type="button">Tasks from an event</button><button class="g" id="txplan" type="button">Open planner</button><button class="b" data-txn="1" type="button">+ New task</button></div></div>
+  <div class="sc"><table><thead><tr><th>Task</th><th>Event</th><th>Due</th><th>Assigned to</th><th>Status</th><th></th></tr></thead><tbody id="tkt"></tbody></table></div>
+ </div>
 </section>
 
 <section id="plan" class="hide">
@@ -1137,7 +1164,7 @@ function render(){
  $("ml").innerHTML=moves().filter(m=>fpass("moves",m)).map(m=>`<tr data-bid="${m.id}"><td>${esc(m.date)}</td><td>${esc(evName(m.eventId))}</td><td><div class="nm">${ph(S.items[m.itemId]||{name:"?"},"sm")}<div><b>${esc(itName(m.itemId))}</b><div class="mu" style="font-size:12px">${esc((S.items[m.itemId]||{}).category||"")}</div></div></div></td><td class="${m.type==="out"?"warn":"ok"}">${m.type==="out"?"Out":"Returned"}</td><td class="n">${m.qty}</td><td class="mu">${esc(m.note)}</td><td><button class="g" data-dm="${m.id}">${armed==="m"+m.id?"Sure?":"×"}</button></td></tr>`).join("")||`<tr><td colspan="7" class="mu">No movements logged yet.</td></tr>`;
  renderCal();
  renderInv();
- renderPL();renderRP();renderBoards();renderFilters();
+ renderPL();renderRP();renderTK();renderBoards();renderFilters();
  if(imode)renderItem();
  if(typeof renderPlan==="function"&&!$("plan").classList.contains("hide"))renderPlan();if(typeof renderEvD==="function"&&!$("evd").classList.contains("hide")&&emode==="view")renderEvD();applySettings();document.querySelectorAll(".pf").forEach(l=>l.classList.toggle("hide",!assets));
 }
@@ -1505,15 +1532,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.ad
    item:I('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),event:I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),pl:I('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12l2 2 4-4"/>'),repair:I('<path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.2-.6-.6-2.2z"/>'),move:I('<path d="M4 8h14l-3-3M20 16H6l3 3"/>')};
  const nb=t=>document.querySelector('.sb nav button[data-t="'+t+'"]'),cur=()=>{const b=document.querySelector(".sb nav button.on");return b?b.dataset.t:"home"};
  const vis=id=>{const e=$(id);return e&&!e.classList.contains("hide")};
- const sect=()=>["home","stock","cnt","item","events","evd","cal","plan","inv","pl","rp","moves","settings"].find(vis)||"home";
+ const sect=()=>["home","stock","cnt","item","events","evd","cal","tk","plan","inv","pl","rp","moves","settings"].find(vis)||"home";
  ICO.edit=I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>');$("medit").innerHTML=ICO.edit;$("mham").innerHTML=ICO.menu;$("msrch").innerHTML=ICO.search;$("mmore").innerHTML=ICO.more;$("fab").innerHTML=ICO.plus;
  /* drawer */
  function buildDrawer(){const st=S.settings.main||{},biz=st.biz||"Everafter Events",ss=SESS(),sub=ss&&ss.name?ss.name+(ss.role?" · "+ss.role:""):(CFG.dev||"Inventory");
-  const c=cur();$("drawer").innerHTML=`<div class="dp"><div class="av">${esc(biz.trim().charAt(0).toUpperCase())}</div><div class="dn">${esc(biz)}</div><div class="ds">${esc(sub)}</div></div><div class="dnav">`+[...document.querySelectorAll(".sb nav button")].filter(b=>!b.classList.contains("hide")).map(b=>`<button type="button" class="dn1${b.dataset.t===c?" on":""}" data-dn="${b.dataset.t}">${b.querySelector("svg").outerHTML}<span>${b.textContent.trim()}</span></button>`).join("")+`</div><div class="dv">Version ${APP_VERSION}</div>`}
+  const c=cur();$("drawer").innerHTML=`<div class="dp"><div class="av">${esc(biz.trim().charAt(0).toUpperCase())}</div><div class="dn">${esc(biz)}</div><div class="ds">${esc(sub)}</div></div><div class="dnav">`+[...document.querySelectorAll(".sb nav>*")].filter(b=>!b.classList.contains("hide")).map(b=>b.classList.contains("ng")?`<div class="dng2">${b.textContent}</div>`:`<button type="button" class="dn1${b.dataset.t===c?" on":""}" data-dn="${b.dataset.t}">${b.querySelector("svg").outerHTML}<span>${b.textContent.trim()}</span></button>`).join("")+`</div><div class="dv">Version ${APP_VERSION}</div>`}
  const openD=()=>{buildDrawer();$("scrim").classList.remove("hide");$("drawer").classList.add("open")},closeD=()=>{$("scrim").classList.add("hide");$("drawer").classList.remove("open")};
  /* app bar mode: menu or back */
  const backBtn=()=>{const t=sect();if(t==="item")return document.querySelector("[data-bk]");if(t==="evd")return document.querySelector("[data-evbk]");if(t==="cnt")return document.querySelector("#cntE .ctback button");if(t==="pl"&&plMode)return document.querySelector("[data-plback]");return null};
- const FABS={stock:"#stock [data-nw]",cnt:"#cntE [data-cta=new]",events:"#events button.b",pl:"#pl [data-npl]",rp:"#rp [data-nr]",plan:"#plan button.b"};
+ const FABS={stock:"#stock [data-nw]",cnt:"#cntE [data-cta=new]",events:"#events button.b",pl:"#pl [data-npl]",rp:"#rp [data-nr]",plan:"#plan button.b",tk:"#tk [data-txn]"};
  function updBar(){if(!isPhone())return;const t=sect(),bk=backBtn();$("mham").innerHTML=bk?ICO.back:ICO.menu;$("mham").dataset.back=bk?"1":"";
   const fs=FABS[t],fb=fs&&!bk?document.querySelector(fs):null;$("fab").classList.toggle("hide",!fb||!!(window.canDo&&TABMOD[t]&&window.RDEF[TABMOD[t]]&&!window.canDo(TABMOD[t],"create"))||!!(t==="events"&&emode&&emode!=="view"&&false));
   const hasSearch=!!document.querySelector("#"+t+" .ltb")||t==="cal";$("msrch").classList.toggle("hide",!hasSearch||!!bk);
@@ -1582,7 +1609,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.ad
  if($("dtkb"))$("dtkb").onclick=kbHelp;
  const NEWB={stock:"#stock [data-nw]",cnt:"#cntE [data-cta=new],#cntE [data-cta=item]",events:"#events button.b",pl:"#pl [data-npl]",rp:"#rp [data-nr]",plan:"#pnew"};
  let KBI=-1,KBS="";
- const kbRows=()=>{const t=sect();const map={stock:"#st tr[data-id]",inv:"#invt tr",pl:"#plt tr[data-plid]",rp:"#rpt tr",moves:"#ml tr",events:"#el .erow"};const q=map[t];return q?[...document.querySelectorAll(q)].filter(r=>r.offsetParent&&!r.querySelector("td[colspan]")):[]};
+ const kbRows=()=>{const t=sect();const map={stock:"#st tr[data-id]",inv:"#invt tr",pl:"#plt tr[data-plid]",rp:"#rpt tr",moves:"#ml tr",events:"#el .erow",tk:"#tkt tr[data-bid]"};const q=map[t];return q?[...document.querySelectorAll(q)].filter(r=>r.offsetParent&&!r.querySelector("td[colspan]")):[]};
  function kbMove(d){const R=kbRows();if(!R.length)return;if(KBS!==sect()){KBS=sect();KBI=-1}document.querySelectorAll(".kbsel").forEach(x=>x.classList.remove("kbsel"));KBI=Math.max(0,Math.min(R.length-1,KBI+d));R[KBI].classList.add("kbsel");R[KBI].scrollIntoView({block:"nearest"})}
  document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,typing=t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable);
   if(e.key==="Escape"){if(appBack()){e.preventDefault();return}if(!typing&&!isPhone()){const b=backBtn();if(b)b.click()}return}
@@ -1642,12 +1669,12 @@ function homeAlerts(){const t=today(),A=[],pl=(n,w)=>n+" "+w+(n===1?"":"s");
  for(const e of events()){const out=(e.end||"")<t?[...new Set(Object.values(S.movements).filter(m=>m.eventId===e.id).map(m=>m.itemId))].reduce((a,i)=>a+net(i,e.id),0):0;
   if(out>0)A.push([e.end,"ev:"+e.id,pl(out,"piece")+" not returned",e.name+" \u00b7 ended "+e.end]);
   else if((e.end||"")>=t){const sh=Object.entries(e.reservations||{}).filter(([i,q])=>S.items[i]&&+q>S.items[i].total-repQty(i)-reservedElsewhere(i,e)).length;if(sh)A.push([e.start,"ev:"+e.id,"Not enough stock for "+pl(sh,"item"),e.name+" \u00b7 "+(e.start>t?"starts ":"started ")+e.start])}}
- const lt=Object.values(S.tasks).filter(x=>x.status!=="done"&&x.end&&x.end<t);if(lt.length)A.push([t,"plan",pl(lt.length,"task")+" past the end date",lt.slice(0,3).map(x=>x.title).join(", ")]);
+ const lt=Object.values(S.tasks).filter(x=>x.status!=="done"&&x.end&&x.end<t);if(lt.length)A.push([t,"tk-late",pl(lt.length,"task")+" past the end date",lt.slice(0,3).map(x=>x.title+(x.eventId&&S.events[x.eventId]?" ("+S.events[x.eventId].name+")":"")).join(", ")]);
  if(typeof ctCounts==="function"&&can("stock","view"))for(const c of ctCounts())if(c.status==="open"){const s=ctStats(c);A.push(["","cnt:"+c.id,"Stock count in progress",c.name+" \u00b7 "+s.counted+" of "+s.all+" counted"])}
  A.sort((a,b)=>a[0].localeCompare(b[0]));
  return A.length?`<div class="hm-h">Needs attention</div><div class="hm-l hm-a">${A.slice(0,6).map(a=>`<button data-hq="${a[1]}"><i aria-hidden="true">!</i><div class="tx"><b>${esc(a[2])}</b><span>${esc(a[3])}</span></div></button>`).join("")}</div>`:""}
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hq]");if(!b)return;const k=b.dataset.hq;
-  if(k==="stock")nb("stock").click();else if(k==="low"){nb("stock").click();const f=$("lf");if(f){f.value="low";f.dispatchEvent(new Event("change",{bubbles:true}))}}else if(k==="pl-out"){nb("pl").click();const f=$("plf");if(f){f.value="out";f.dispatchEvent(new Event("change",{bubbles:true}))}}else if(k==="rp")nb("rp").click();else if(k==="inv")nb("inv").click();else if(k==="plan")nb("plan").click();
+  if(k==="stock")nb("stock").click();else if(k==="low"){nb("stock").click();const f=$("lf");if(f){f.value="low";f.dispatchEvent(new Event("change",{bubbles:true}))}}else if(k==="pl-out"){nb("pl").click();const f=$("plf");if(f){f.value="out";f.dispatchEvent(new Event("change",{bubbles:true}))}}else if(k==="rp")nb("rp").click();else if(k==="inv")nb("inv").click();else if(k==="tk-late"){TX.f="late";nb("tk").click()}
   else if(k==="n-item"){nb("stock").click();const n=document.querySelector("#stock [data-nw]");if(n)n.click()}else if(k==="n-event")newEvent();else if(k==="n-pl")openPL(null,"");else if(k==="n-rp"){nb("rp").click();openRepair(null,"")}
   else if(k.startsWith("cnt:"))openCnt(k.slice(4));else if(k.startsWith("ev:"))showEvent(k.slice(3));else if(k.startsWith("pl:"))openPL(k.slice(3));setTimeout(updBar,40)});
  const _rd2=render;render=function(){_rd2.apply(this,arguments);renderHome()};
@@ -1769,6 +1796,30 @@ $("frs").onsubmit=e=>{e.preventDefault();const r=S.repairs[rpRes],it=S.items[r.i
 
 let avN=30,avFrom="";
 document.addEventListener("change",e=>{if(e.target.id==="avn"){avN=+e.target.value;renderItem()}if(e.target.id==="avf"){avFrom=e.target.value;renderItem()}});
+// ================= Tasks =================
+const resList=k=>Object.entries(S.resources).map(([id,v])=>({id,...v})).filter(r=>!k||(k==="person"?r.type==="person":r.type!=="person")).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+const TXS={todo:"To do",doing:"In progress",done:"Done"},TX={f:"open",keep:new Set()};
+function txEv(t){return t.eventId?(S.events[t.eventId]?S.events[t.eventId].name:"Deleted event"):""}
+function txWho(t){return(t.res||[]).map(i=>(S.resources[i]||{}).name).filter(Boolean).join(", ")}
+const txDue=t=>t.end||t.start||"";
+function txGroup(t){const d=txDue(t),n=today();return t.status==="done"?"done":!d?"later":d<n?"late":d===n?"today":d<=addDays(n,7)?"week":"later"}
+const txAll=()=>Object.entries(S.tasks).map(([id,t])=>({id,...t}));
+function txList(board){const q=$("txq").value.trim().toLowerCase(),w=$("txw").value,f=TX.f;
+ return txAll().filter(t=>{if(!fpass("tk",t))return false;const g=txGroup(t);
+  if(w==="none"?(t.res||[]).some(i=>S.resources[i]):w&&!(t.res||[]).includes(w))return false;
+  if(!board&&!TX.keep.has(t.id)&&f!=="all"&&!(f==="open"?g!=="done":f==="week"?g==="today"||g==="week":g===f))return false;
+  return !q||((t.title||"")+" "+txEv(t)+" "+txWho(t)+" "+(t.note||"")).toLowerCase().includes(q)}).sort((a,b)=>txDue(a).localeCompare(txDue(b))||(a.title||"").localeCompare(b.title||""))}
+const txRel=t=>{const d=txDue(t);if(!d||t.status==="done")return"";const n=Math.round((Date.parse(d)-Date.parse(today()))/864e5);return n<0?(-n)+" day"+(n===-1?"":"s")+" late":n===0?"today":n===1?"tomorrow":"in "+n+" days"};
+function renderTK(){const h=$("tkt");if(!h)return;const A=txAll(),n={late:0,today:0,week:0,later:0,done:0};A.forEach(t=>n[txGroup(t)]++);$("txf").value=TX.f;
+ $("txs").innerHTML=[["late","Late",n.late,"bad"],["today","Due today",n.today,"warn"],["week","Next 7 days",n.today+n.week,""],["done","Done",n.done,""]].map(x=>`<button type="button" data-txf="${x[0]}" class="${TX.f===x[0]?"on":""}"><b class="${x[2]?x[3]:""}">${x[2]}</b><span>${x[1]}</span></button>`).join("");
+ const w=$("txw"),wv=w.value,rs=resList();w.innerHTML='<option value="">Everyone</option><option value="none">Not assigned</option>'+rs.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("");w.value=wv==="none"||rs.some(r=>r.id===wv)?wv:"";
+ const L=txList(false),T={late:"Late",today:"Today",week:"Next 7 days",later:"Later",done:"Done"};
+ h.innerHTML=Object.keys(T).map(k=>{const R=L.filter(t=>txGroup(t)===k);if(k==="done")R.reverse();return R.length?`<tr class="txh"><td colspan="6"><span class="${k==="late"?"bad":""}">${T[k]}</span> <span class="pill off">${R.length}</span></td></tr>`+R.map(t=>{const dn=t.status==="done",who=txWho(t),ev=txEv(t);
+   return`<tr data-bid="${t.id}" class="txr${dn?" txdn":""}"><td><div class="txt"><b>${t.ms?"\u25c6 ":""}${esc(t.title||"Untitled task")}</b>${t.note?`<small>${esc(t.note)}</small>`:""}</div></td><td class="${ev?"":"mu"}">${esc(ev)||"\u2014"}</td><td><span class="txd">${esc(txDue(t))}</span> <small class="${k==="late"?"bad":"mu"}">${txRel(t)}</small></td><td class="${who?"":"mu"}">${esc(who)||"Not assigned"}</td><td><span class="pill ${dn?"off":t.status==="doing"?"now":"up"}">${TXS[t.status]||TXS.todo}</span></td><td><button class="g" type="button" data-txd="${t.id}">${dn?"Reopen":"\u2713 Done"}</button></td></tr>`}).join(""):""}).join("")||`<tr><td colspan="6" class="mu txno">${A.length?(TX.f==="late"?"Nothing is late.":"No tasks here."):"No tasks yet. Add one, or create the usual tasks from an event."}</td></tr>`}
+function txDone(id){const t=S.tasks[id];if(!t)return;const dn=t.status==="done";TX.keep.add(id);put("tasks",id,{...t,status:dn?"todo":"done",doneAt:dn?0:Date.now()})}
+function bTK(){const c={todo:[],doing:[],done:[]};txList(true).forEach(t=>{const g=txGroup(t),k=c[t.status]?t.status:"todo",nx=k==="todo"?`<button class="g" data-kmv="tk|${t.id}|todo|doing">Start</button> <button class="g" data-kmv="tk|${t.id}|todo|done">\u2713 Done</button>`:k==="doing"?`<button class="g" data-kmv="tk|${t.id}|doing|done">\u2713 Done</button>`:`<button class="g" data-kmv="tk|${t.id}|done|todo">Reopen</button>`;
+  c[k].push(kcard("tk",t.id,`<b>${t.ms?"\u25c6 ":""}${esc(t.title||"Untitled task")}</b>${sub(esc([txEv(t),txWho(t)].filter(Boolean).join(" \u00b7 ")))}<div style="margin-top:6px">${esc(txDue(t))} <span class="${g==="late"?"bad":"mu"}">${txRel(t)}</span></div><div class="row" style="margin-top:8px">${nx}</div>`,true))});c.done.reverse();
+ return kb("tk",[{key:"todo",title:"To do",color:"var(--ac)",cards:c.todo},{key:"doing",title:"In progress",color:"var(--warn)",cards:c.doing},{key:"done",title:"Done",color:"var(--ok)",cards:c.done}],true)}
 // ================= Filters (all modules, list and board) =================
 const OPS={text:[["contains","contains"],["ncontains","does not contain"],["is","is"],["isnot","is not"],["empty","is empty"],["nempty","is not empty"]],
  number:[["is","="],["isnot","\u2260"],["gt",">"],["ge","\u2265"],["lt","<"],["le","\u2264"],["empty","is empty"]],
@@ -1786,7 +1837,8 @@ const FDEF={
   {k:"state",l:"Status",t:"select",opts:["Overdue","Unpaid","Partially paid","Paid","Draft","Void"],g:invState},{k:"days",l:"Days until due",t:"number",g:v=>open(v)&&v.due?Math.round((Date.parse(v.due)-Date.parse(today()))/864e5):""},{k:"pl",l:"Has a picklist",t:"select",opts:["Yes","No"],g:v=>Object.values(S.picklists).some(p=>p.invoice===v.number)?"Yes":"No"},{k:"cur",l:"Currency",t:"text",g:v=>v.currency}],
  pl:[{k:"number",l:"Picklist number",t:"text",g:x=>x.number},{k:"event",l:"Event",t:"text",g:x=>x.eventId?evName(x.eventId):""},{k:"invoice",l:"Invoice",t:"text",g:x=>x.invoice},{k:"customer",l:"Customer",t:"text",g:x=>x.customer},{k:"status",l:"Status",t:"select",opts:["Draft","Out on site","Partly returned","Returned"],g:x=>plState(x.id,x)},{k:"pcs",l:"Pieces",t:"number",g:x=>(x.lines||[]).reduce((a,l)=>a+l.qty,0)},{k:"created",l:"Created on",t:"date",g:x=>tsDate(x.created)},{k:"out",l:"Dispatch date",t:"date",g:x=>x.outDate},{k:"items",l:"Item",t:"text",g:x=>(x.lines||[]).map(l=>itName(l.itemId)).join(", ")}],
  rp:[{k:"number",l:"Repair ref",t:"text",g:r=>r.number},{k:"item",l:"Item",t:"text",g:r=>itName(r.itemId)},{k:"status",l:"Status",t:"select",opts:["Reported","In repair","Repaired","Written off"],g:r=>RS[r.status]},{k:"qty",l:"Quantity",t:"number",g:r=>r.qty},{k:"issue",l:"Issue",t:"text",g:r=>r.issue},{k:"who",l:"Assigned to",t:"text",g:r=>r.assignedTo},{k:"date",l:"Reported on",t:"date",g:r=>r.reportedDate},{k:"cost",l:"Cost",t:"number",g:r=>r.cost||0},{k:"source",l:"Source",t:"text",g:r=>r.source}],
- moves:[{k:"date",l:"Date",t:"date",g:m=>m.date},{k:"item",l:"Item",t:"text",g:m=>itName(m.itemId)},{k:"event",l:"Event",t:"text",g:m=>m.eventId?evName(m.eventId):""},{k:"type",l:"Type",t:"select",opts:["Out","Returned"],g:m=>m.type==="out"?"Out":"Returned"},{k:"qty",l:"Quantity",t:"number",g:m=>m.qty},{k:"note",l:"Note",t:"text",g:m=>m.note}]};
+ moves:[{k:"date",l:"Date",t:"date",g:m=>m.date},{k:"item",l:"Item",t:"text",g:m=>itName(m.itemId)},{k:"event",l:"Event",t:"text",g:m=>m.eventId?evName(m.eventId):""},{k:"type",l:"Type",t:"select",opts:["Out","Returned"],g:m=>m.type==="out"?"Out":"Returned"},{k:"qty",l:"Quantity",t:"number",g:m=>m.qty},{k:"note",l:"Note",t:"text",g:m=>m.note}],
+ tk:[{k:"title",l:"Task",t:"text",g:t=>t.title},{k:"event",l:"Event",t:"text",g:t=>t.eventId?txEv(t):""},{k:"who",l:"Assigned to",t:"text",g:txWho},{k:"status",l:"Status",t:"select",opts:["To do","In progress","Done"],g:t=>TXS[t.status]||TXS.todo},{k:"start",l:"Start date",t:"date",g:t=>t.start},{k:"end",l:"Due date",t:"date",g:t=>t.end},{k:"ms",l:"Milestone",t:"select",opts:["Yes","No"],g:t=>t.ms?"Yes":"No"},{k:"note",l:"Notes",t:"text",g:t=>t.note}]};
 let AF=(()=>{try{return JSON.parse(localStorage.getItem("ev_af")||"{}")}catch(e){return{}}})();const FB={};
 const saveAF=()=>{try{localStorage.setItem("ev_af",JSON.stringify(AF))}catch(e){}};
 const addDays=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
@@ -1871,7 +1923,7 @@ function bRP(){const q=$("rpsq").value.trim().toLowerCase(),c={reported:[],in_re
 function bMoves(){const c={out:[],in:[]};
  moves().filter(m=>fpass("moves",m)).slice(0,200).forEach(m=>c[m.type==="out"?"out":"in"].push(kcard("moves",m.id,`<b>${esc(itName(m.itemId))}</b> \u00d7 ${m.qty}${sub(esc(m.date)+" \u00b7 "+esc(evName(m.eventId)))}${m.note?`<div class="mu" style="font-size:12px;margin-top:4px">${esc(m.note)}</div>`:""}`)));
  return kb("moves",[{key:"out",title:"Out of warehouse",color:"var(--warn)",cards:c.out},{key:"in",title:"Returned",color:"var(--ok)",cards:c.in}],false)}
-const BUILD={stock:bItems,events:bEvents,inv:bInv,pl:bPL,rp:bRP,moves:bMoves};
+const BUILD={stock:bItems,events:bEvents,inv:bInv,pl:bPL,rp:bRP,moves:bMoves,tk:bTK};
 function renderBoards(){for(const m in BUILD)if(VW[m]==="board"&&VT[m])VT[m].board.innerHTML=BUILD[m]()}
 function initViews(){
  const D={stock:{hide:$("st").closest(".sc"),after:$("st").closest(".card"),seg:$("im").parentElement,sel:["lf"]},
@@ -1879,7 +1931,8 @@ function initViews(){
   rp:{hide:$("rpt").closest(".sc"),after:$("rpt").closest(".card"),seg:$("rp").querySelector(".la"),sel:["rpf"]},
   inv:{hide:$("invt").closest(".sc"),after:$("invt").closest(".card"),seg:$("invi").parentElement,sel:["invf","invs"]},
   events:{hide:$("el"),after:$("el"),seg:null,sel:[]},
-  moves:{hide:$("ml").closest(".card"),after:$("ml").closest(".card"),seg:null,sel:[]}};
+  moves:{hide:$("ml").closest(".card"),after:$("ml").closest(".card"),seg:null,sel:[]},
+  tk:{hide:$("tkt").closest(".sc"),after:$("tkt").closest(".card"),seg:$("tk").querySelector(".la"),sel:["txf"]}};
  for(const m in D){const d=D[m],b=document.createElement("div");b.id="kb_"+m;b.className="hide";d.after.after(b);
   const seg=`<button class="g" data-fl="${m}">Filter</button><button class="g hide" data-fclr="${m}" data-fx="1">Clear filter</button><div class="seg" data-vws="${m}"><button data-vw="${m}:list">List</button><button data-vw="${m}:board">Board</button></div>`;
   const fp=document.createElement("div");fp.id="fp_"+m;fp.className="fpanel hide"+(d.seg?"":" card");
@@ -1891,6 +1944,7 @@ function applyViews(){for(const m in VT){const t=VT[m],bd=VW[m]==="board";t.hide
 function setView(m,v){VW[m]=v;try{localStorage.setItem("ev_vw",JSON.stringify(VW))}catch(e){}applyViews();render()}
 const hint=t=>{say(t);setTimeout(()=>say(""),5000)};
 function kanbanDrop(m,id,from,to){
+ if(m==="tk"){const t=S.tasks[id];if(t)put("tasks",id,{...t,status:to,doneAt:to==="done"?Date.now():0});return}
  if(m==="rp"){const r=S.repairs[id];if(!r)return;
   if(from==="reported"&&to==="in_repair"){put("repairs",id,{...r,status:"in_repair",startedDate:today()});logIt(r.itemId,"Repair started",r.number);return}
   if((to==="repaired"||to==="written_off")&&(from==="reported"||from==="in_repair")){openResolve(id);$("rso").value=to;return}
@@ -1904,7 +1958,8 @@ function openCard(m,id){
  else if(m==="events"){showEvent(id)}
  else if(m==="inv"){const v=S.invoices[id];if(v){$("invq").value=v.number;$("invf").value="all";setView("inv","list")}}
  else if(m==="pl")openPL(id);
- else if(m==="rp")openRepair(id)}
+ else if(m==="rp")openRepair(id);
+ else if(m==="tk")openTask(id)}
 document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest(".kcard");if(k&&!e.target.closest("button,a,[data-pv]"))openCard(k.dataset.m,k.dataset.id)});
 document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".kcard[draggable]");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.m+"|"+c.dataset.id+"|"+c.closest(".kc").dataset.col);e.dataTransfer.effectAllowed="move"});
 document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest(".kc[data-drop]");if(c){e.preventDefault();c.classList.add("dz")}});
@@ -1914,8 +1969,8 @@ document.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest(
 initViews();
 
 const cal={m:today().slice(0,7),mode:"month",q:"",dk:null};
-const TT={home:"Home",evd:"Event",plan:"Planner",stock:"Inventory",cnt:"Stock count",item:"Item",events:"Events",cal:"Calendar",moves:"Warehouse movements",pl:"Picklists",rp:"Repairs",inv:"Invoices",settings:"Settings"};
-function showTab(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===(t==="item"?"stock":t==="evd"?"events":t)));["home","stock","cnt","item","events","evd","cal","plan","inv","pl","rp","moves","settings"].forEach(s=>$(s).classList.toggle("hide",s!==t));$("pt").textContent=TT[t]||"";$("pdt").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});if(t==="plan"&&typeof renderPlan==="function")renderPlan()}
+const TT={home:"Home",evd:"Event",plan:"Planner",stock:"Inventory",cnt:"Stock count",item:"Item",events:"Events",cal:"Calendar",tk:"Tasks",moves:"Warehouse movements",pl:"Picklists",rp:"Repairs",inv:"Invoices",settings:"Settings"};
+function showTab(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===(t==="item"?"stock":t==="evd"?"events":t)));["home","stock","cnt","item","events","evd","cal","tk","plan","inv","pl","rp","moves","settings"].forEach(s=>$(s).classList.toggle("hide",s!==t));$("pt").textContent=TT[t]||"";$("pdt").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});if(t==="plan"&&typeof renderPlan==="function")renderPlan()}
 const dIso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 function dateKey(q){let m=q.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return q;m=q.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)return`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;return/^\d{4}-\d{2}$/.test(q)?q:null}
@@ -2052,8 +2107,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.30.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.31.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.31.0","26 Dec 2026",["New Tasks page: late, today and coming tasks in one list or board. Mark done, filter by person, select many","Home: tapping late tasks opens them","The menu is in groups: Stock, Events and Business","Deleting an event also deletes its tasks"]],
  ["1.30.0","26 Dec 2026",["Works offline: after you sign in, the app downloads everything to the device by itself, photos included. Home and Settings show the progress","New app icon: stacked boxes"]],
  ["1.29.0","26 Dec 2026",["Inventory on the phone: shorter rows, so more items fit on the screen","Repairs and movements: one item box with photos and a search, and no item is chosen until you pick one","Home: upcoming events are now near the top","Event on the phone: Delete moved into the three-dot menu, and short items show in red","Picklists: the dispatch button now says what it does","Calendar on the phone: the row with the day names is slim"]],
  ["1.28.4","26 Dec 2026",["Invoices on a laptop: the whole table fits, and Links and Delete stay visible","Phone: status labels line up on the right, summary tiles fill the row, and balances no longer break across two lines","Repairs: all the row buttons stay on one line"]],
@@ -2161,11 +2217,14 @@ async function delPicklist(id){const x=S.picklists[id];if(!x)return;const mv=Obj
  const msg="Delete picklist "+x.number+"?"+(mv.length?"\n\nIt has "+mv.length+" stock movement"+(mv.length===1?"":"s")+" (Out/In). They will be deleted too, so the stock counts change back.":"")+"\n\nThis cannot be undone.";
  if(!confirm(msg))return;
  for(const [mid] of mv)await del("movements",mid);await del("picklists",id);plMode="";plId=null;renderPL();say("Picklist deleted.");setTimeout(()=>say(""),4000)}
+/* tasks of a deleted event go with it (allowed by the right to delete the event) */
+function delEvTasks(ids){if(!canDo("plan","delete"))return;for(const i of ids){delete S.tasks[i];saveRec("tasks",i,{},1)}if(ids.length)schedSync()}
 async function delEvent(id){const e=S.events[id];if(!e)return;const mv=Object.entries(S.movements).filter(([,m])=>m.eventId===id),pls=Object.entries(S.picklists).filter(([,x])=>x.eventId===id);
  let msg='Delete event "'+e.name+'"?';
  if(mv.length)msg+="\n\n"+mv.length+" stock movement"+(mv.length===1?"":"s")+" for this event will be deleted too, so the stock counts change back.";
  if(pls.length)msg+="\n\n"+pls.length+" picklist"+(pls.length===1?" is":"s are")+" linked to it. They are kept, but unlinked from the event.";
- msg+="\n\nThis cannot be undone.";if(!confirm(msg))return;
+ const tks=Object.keys(S.tasks).filter(i=>S.tasks[i].eventId===id);if(tks.length)msg+="\n\n"+tks.length+" task"+(tks.length===1?"":"s")+" for this event will be deleted too.";
+ msg+="\n\nThis cannot be undone.";if(!confirm(msg))return;delEvTasks(tks);
  for(const [mid] of mv)await del("movements",mid);for(const [pid,x] of pls)await put("picklists",pid,{...x,eventId:""});delete openEv[id];await del("events",id);if(!$("evd").classList.contains("hide")){ecur=null;showTab("events")}say("Event deleted.");setTimeout(()=>say(""),4000)}
 
 /* ===== Planner (timeline like Toggl Plan) ===== */
@@ -2174,7 +2233,6 @@ try{const q=JSON.parse(localStorage.getItem("ev_pl")||"{}");if(q.g)P.g=q.g;if(q.
 const addD=(iso,n)=>new Date(Date.parse(iso)+n*864e5).toISOString().slice(0,10),dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 P.from=addD(today(),-3);
 const savePl=()=>{try{localStorage.setItem("ev_pl",JSON.stringify({g:P.g,n:P.n}))}catch(e){}};
-const resList=k=>Object.entries(S.resources).map(([id,v])=>({id,...v})).filter(r=>!k||(k==="person"?r.type==="person":r.type!=="person")).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
 const rName=id=>(S.resources[id]||{}).name||"";
 function layoutLanes(list){const ends=[];list.sort((a,b)=>a.s-b.s||a.e-b.e).forEach(x=>{let l=ends.findIndex(e=>e<x.s);if(l<0){l=ends.length;ends.push(0)}ends[l]=x.e;x.lane=l});return Math.max(1,ends.length)}
 function renderPlan(){
@@ -2355,7 +2413,7 @@ function authOn(){return lsGet("ev_auth")==="1"}
 const offH=async ph=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("everafter-offline|"+ph));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
 const UC=()=>{try{return JSON.parse(lsGet("ev_ucache")||"{}")}catch(e){return{}}};
 const MODN={stock:"Inventory and items",events:"Events and calendar",plan:"Planner",moves:"Warehouse movements",pl:"Picklists",rp:"Repairs",inv:"Invoices",settings:"Business settings",users:"Users and roles"};
-const TABMOD={stock:"stock",cnt:"stock",item:"stock",events:"events",evd:"events",cal:"events",plan:"plan",inv:"inv",pl:"pl",rp:"rp",moves:"moves"};
+const TABMOD={stock:"stock",cnt:"stock",item:"stock",events:"events",evd:"events",cal:"events",tk:"plan",plan:"plan",inv:"inv",pl:"pl",rp:"rp",moves:"moves"};
 const CMOD={items:"stock",events:"events",movements:"moves",settings:"settings",picklists:"pl",repairs:"rp",tasks:"plan",resources:"plan",invoices:"inv",invdel:"inv",roles:"users"};
 function ME(){if(!authOn())return{name:"",role:"",admin:true,perms:{},legacy:true};const s=SESS();if(!s)return null;const r=S.roles[s.role]||s.rsnap||{};return{name:s.name,role:s.role,admin:!!r.admin,perms:r.perms||{},acl:r.acl||null,roleName:r.name||s.role}}
 function can(mod,lvl){const m=ME();if(!m)return false;if(m.admin)return true;const l=(m.perms&&m.perms[mod])||"none";return lvl==="edit"?l==="edit":l!=="none"}
@@ -2379,7 +2437,9 @@ $("flg").onsubmit=async e=>{e.preventDefault();const name=$("lgu").value.trim(),
   else{m.innerHTML='<span class="bad">'+(online()?"Could not reach the server"+(msg&&msg!=="offline"?" ("+esc(msg.slice(0,120))+")":"")+".":"You are offline, and this device has not seen that sign-in before.")+"</span>";return}}
  $("lgp").value="";m.textContent="";$("lgn").classList.add("hide");applyAccess();render();renderUsers();syncNow();showTab("stock")};
 function applyAccess(){const ro=Object.keys(MODN).filter(m=>m!=="users"&&!can(m,"edit"));document.body.dataset.ro=ro.join(" ");
- document.querySelectorAll("nav button").forEach(b=>{const m=TABMOD[b.dataset.t];b.classList.toggle("hide",!!m&&!can(m,"view"))})}
+ document.querySelectorAll("nav button").forEach(b=>{const m=TABMOD[b.dataset.t];b.classList.toggle("hide",!!m&&!can(m,"view"))});navGroups()}
+/* a group heading is hidden when none of its pages are allowed */
+function navGroups(){document.querySelectorAll(".sb nav .ng").forEach(g=>{let n=g.nextElementSibling,on=false;while(n&&!n.classList.contains("ng")){if(!n.classList.contains("hide"))on=true;n=n.nextElementSibling}g.classList.toggle("hide",!on)})}
 function signOut(){setSess(null);gate();renderUsers()}
 let USERS=[],roleEd=null,userEd=null,usersErr="",usersNote="";
 async function loadUsers(){if(!online()||!CFG.url){usersErr="Go online to manage users.";return}try{const r=await api({action:"user_list"});if(r.error)throw new Error(r.error);USERS=r.users;usersErr=""}catch(e){usersErr=String(e.message||e)}}
@@ -2475,7 +2535,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.
 /* ===== v1.16 Users and roles, Zoho Books style: per-area Full / View / Create / Edit / Delete + extra rights ===== */
 const RMOD=[
  ["Inventory",[["stock","Items",["view","create","edit","delete"],[["adjust","Adjust stock"],["import","Import items and photos"]]]]],
- ["Events and planning",[["events","Events and calendar",["view","create","edit","delete"],[]],["plan","Planner tasks and team",["view","create","edit","delete"],[]]]],
+ ["Events and planning",[["events","Events and calendar",["view","create","edit","delete"],[]],["plan","Tasks, planner and team",["view","create","edit","delete"],[]]]],
  ["Warehouse",[["pl","Picklists",["view","create","edit","delete"],[["dispatch","Dispatch and record returns"]]],["moves","Warehouse movements",["view","create","delete"],[]],["rp","Repairs",["view","create","edit","delete"],[["resolve","Resolve repairs"]]]]],
  ["Sales",[["inv","Invoices",["view"],[["import","Import from Zoho Books"]]]]],
  ["Settings",[["settings","Business settings",["view","edit"],[]]]]];
@@ -2502,8 +2562,8 @@ function coarseOf(acl){const p={};Object.keys(RDEF).forEach(m=>{const a=acl[m]||
  const X=(m,a)=>acl[m]&&acl[m][a],up=m=>{p[m]="edit"};if(X("pl","dispatch")){up("moves");up("stock");up("rp")}if(X("events","delete")){up("moves");up("pl")}if(X("pl","delete"))up("moves");if(X("rp","resolve"))up("stock");
  Object.keys(p).forEach(m=>{if(p[m]==="none")delete p[m]});return p}
 /* hide buttons a person may not use */
-const HIDE={create:{stock:'[data-nw],[data-cl],[data-hq="n-item"]',events:'[data-nev2],[data-nev],[data-hq="n-event"]',plan:'#pnew,#pms,[data-tkn],#pgen,[data-tkg]',pl:'[data-npl],[data-npe],[data-plcl],[data-hq="n-pl"]',moves:'#moves form',rp:'[data-nr],[data-hq="n-rp"]'},
- edit:{stock:'#item [data-ed],#item [data-ia],#phm,#stock input.bk,#stock input.bka',events:'#evd [data-eed],#evd .stp,#evd [data-rr],#evd .rpw,#evd #rpl,#evd [data-radd],#evd .enadd,#evd .evedit',pl:'[data-plsave],#plE [data-plrm],#plE [data-plstep],#plE [data-padd],#plE .xadd',rp:'[data-rpe],[data-rps]',settings:'#fs button.b'},
+const HIDE={create:{stock:'[data-nw],[data-cl],[data-hq="n-item"]',events:'[data-nev2],[data-nev],[data-hq="n-event"]',plan:'#pnew,#pms,[data-tkn],#pgen,[data-tkg],[data-txn],#txgen',pl:'[data-npl],[data-npe],[data-plcl],[data-hq="n-pl"]',moves:'#moves form',rp:'[data-nr],[data-hq="n-rp"]'},
+ edit:{stock:'#item [data-ed],#item [data-ia],#phm,#stock input.bk,#stock input.bka',events:'#evd [data-eed],#evd .stp,#evd [data-rr],#evd .rpw,#evd #rpl,#evd [data-radd],#evd .enadd,#evd .evedit',pl:'[data-plsave],#plE [data-plrm],#plE [data-plstep],#plE [data-padd],#plE .xadd',rp:'[data-rpe],[data-rps]',plan:'[data-txd],#kb_tk [data-kmv]',settings:'#fs button.b'},
  delete:{inv:'[data-ivdel],#ivrest',stock:'#item [data-dl]',events:'[data-evdel],[data-de]',pl:'[data-pldel]',moves:'[data-dm]',rp:'[data-rpd]'},
  adjust:{stock:'[data-ad]'},import:{stock:'#im,#cb,#phm',inv:'#invi,#invb'},dispatch:{pl:'[data-pldisp],[data-plret],#plE .retbar,[data-ldall],[data-ldnone]'},resolve:{rp:'[data-rpr]'}};
 {const _aa=applyAccess;applyAccess=function(){_aa.apply(this,arguments);const m=ME();let css="";
@@ -2650,7 +2710,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  const d={n:v.number,c:v.customer||"",at:Date.now()};S.invdel[k]=d;saveRec("invdel",k,d,0);schedSync();render()});
 
 /* ===== smoothness: only redraw the screen that is showing, and never replay entrance animations on a redraw ===== */
-{const RT={renderList:["stock","item"],renderCal:["cal"],renderInv:["inv"],renderPL:["pl"],renderRP:["rp"],renderBoards:["stock","events","inv","pl","rp","moves"],renderFilters:["stock","events","inv","pl","rp","moves","cal"]},dirty=new Set(),orig={};
+{const RT={renderList:["stock","item"],renderCal:["cal"],renderInv:["inv"],renderPL:["pl"],renderRP:["rp"],renderTK:["tk"],renderBoards:["stock","events","inv","pl","rp","moves","tk"],renderFilters:["stock","events","inv","pl","rp","moves","cal","tk"]},dirty=new Set(),orig={};
  const shown=ids=>ids.some(i=>{const e=document.getElementById(i);return e&&!e.classList.contains("hide")});
  for(const n of Object.keys(RT)){if(typeof window[n]!=="function")continue;orig[n]=window[n];window[n]=function(){if(!shown(RT[n])){dirty.add(n);return}dirty.delete(n);return orig[n].apply(this,arguments)}}
  const _s=showTab;showTab=function(){const r=_s.apply(this,arguments);for(const n of [...dirty])if(shown(RT[n])){dirty.delete(n);try{orig[n]()}catch(e){console.error(e)}}return r}}
@@ -2774,8 +2834,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matches("select[data-lks]"))return;const v=t.value;t.value="";if(!v)return;const k=v.indexOf(":"),b=document.createElement("button");b.dataset[v.slice(0,k)]=v.slice(k+1);b.style.display="none";document.body.appendChild(b);b.click();b.remove()});
 {const hc=document.getElementById("homec");if(hc){const gr=()=>{if(!hc.children.length||document.getElementById("hgreet"))return;let n="";try{const m=ME();n=(m&&m.name)||""}catch(e){}const h=new Date().getHours(),g=h<12?"Good morning":h<18?"Good afternoon":"Good evening";hc.insertAdjacentHTML("afterbegin",`<div id="hgreet" class="hgreet"><div class="hg1">${g}${n?", "+esc(n):""} \u{1F44B}</div><div class="mu">Hello and welcome to Everafter Inventory. Here is how things stand today.</div></div>`)};new MutationObserver(gr).observe(hc,{childList:true});gr()}}
 /* ===== multi-select with bulk actions on every list ===== */
-{const MM={stock:{mod:"stock",t:"items",tb:"st"},inv:{mod:"inv",t:"invoices",tb:"invt"},pl:{mod:"pl",t:"picklists",tb:"plt"},rp:{mod:"rp",t:"repairs",tb:"rpt"},moves:{mod:"moves",t:"movements",tb:"ml"},events:{mod:"events",t:"events"}};
- const SEL={inv:new Set(),pl:new Set(),rp:new Set(),moves:new Set(),events:new Set()},STORE={inv:"invoices",pl:"picklists",rp:"repairs",moves:"movements",events:"events",stock:"items"};
+{const MM={stock:{mod:"stock",t:"items",tb:"st"},inv:{mod:"inv",t:"invoices",tb:"invt"},pl:{mod:"pl",t:"picklists",tb:"plt"},rp:{mod:"rp",t:"repairs",tb:"rpt"},moves:{mod:"moves",t:"movements",tb:"ml"},events:{mod:"events",t:"events"},tk:{mod:"plan",t:"tasks",tb:"tkt"}};
+ const SEL={tk:new Set(),inv:new Set(),pl:new Set(),rp:new Set(),moves:new Set(),events:new Set()},STORE={tk:"tasks",inv:"invoices",pl:"picklists",rp:"repairs",moves:"movements",events:"events",stock:"items"};
  const setOf=m=>m==="stock"?(window.BSELW||(window.BSELW=new Set())):SEL[m];
  const idOf=(m,r)=>m==="stock"?r.dataset.id:m==="pl"?r.dataset.plid:m==="events"?r.dataset.eopen:r.dataset.bid;
  const rowsOf=m=>m==="events"?[...document.querySelectorAll("#el .erow")]:[...document.querySelectorAll("#"+MM[m].tb+" tr")].filter(r=>idOf(m,r));
@@ -2792,6 +2852,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matche
   if(m==="events"&&canDo("pl","create"))a.push(["ms","mkpl","Create picklists"]);
   if(m==="pl"&&e)a.push(["ms","cancel","Cancel"],["ms","reopen","Reopen"]);
   if(m==="rp"&&e)a.push(["ms","start","Start repair"],["ms","done","Mark repaired"]);
+  if(m==="tk"&&e)a.push(["ms","tkdone","Mark done"],["ms","tkopen","Reopen"]);
   a.push(["ms","exp","Export"],["ms","prt","Print"]);if(canDo(M,"delete"))a.push(["ms","del","Delete","dng"]);return a}
  function bar(){let b=document.getElementById("msb");if(!b){b=document.createElement("div");b.id="msb";b.className="msb hide";document.body.appendChild(b)}
   const m=cur(),n=m?setOf(m).size:0;if(!m||!n){b.classList.add("hide");document.body.classList.remove("mson");return}
@@ -2823,10 +2884,12 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matche
     if(!confirm("Delete "+pl(ids.length,"picklist")+"?"+(mv.length?"\n\n"+pl(mv.length,"stock movement")+" (Out/In) will be deleted too, so the stock counts change back.":"")+"\n\nThis cannot be undone."))return;
     for(const [mid] of mv)await del("movements",mid);for(const i of ids)await del("picklists",i);plMode="";plId=null;fin(m,pl(ids.length,"picklist")+" deleted.");return}
    if(m==="rp"){if(!confirm("Delete "+pl(ids.length,"repair record")+"?\n\nThis cannot be undone."))return;for(const i of ids){const r=S.repairs[i];await del("repairs",i);if(r)logIt(r.itemId,"Repair record deleted",r.number)}fin(m,pl(ids.length,"repair record")+" deleted.");return}
+   if(m==="tk"){if(!confirm("Delete "+pl(ids.length,"task")+"?\n\nThis cannot be undone."))return;for(const i of ids)await del("tasks",i);fin(m,pl(ids.length,"task")+" deleted.");return}
    if(m==="moves"){if(!confirm("Delete "+pl(ids.length,"stock movement")+"?\n\nThe stock counts change back. This cannot be undone."))return;for(const i of ids)await del("movements",i);fin(m,pl(ids.length,"movement")+" deleted.");return}
-   if(m==="events"){const mv=Object.entries(S.movements).filter(([,x])=>ids.includes(x.eventId)),pls=Object.entries(S.picklists).filter(([,x])=>ids.includes(x.eventId));
-    if(!confirm("Delete "+pl(ids.length,"event")+"?"+(mv.length?"\n\n"+pl(mv.length,"stock movement")+" for these events will be deleted too, so the stock counts change back.":"")+(pls.length?"\n\n"+pl(pls.length,"picklist")+" linked to them will be kept but unlinked.":"")+"\n\nThis cannot be undone."))return;
-    for(const [mid] of mv)await del("movements",mid);for(const [pid,x] of pls)await put("picklists",pid,{...x,eventId:""});for(const i of ids){try{delete openEv[i]}catch(e){}await del("events",i)}fin(m,pl(ids.length,"event")+" deleted.");return}}
+   if(m==="events"){const mv=Object.entries(S.movements).filter(([,x])=>ids.includes(x.eventId)),pls=Object.entries(S.picklists).filter(([,x])=>ids.includes(x.eventId)),tks=Object.keys(S.tasks).filter(i=>ids.includes(S.tasks[i].eventId));
+    if(!confirm("Delete "+pl(ids.length,"event")+"?"+(mv.length?"\n\n"+pl(mv.length,"stock movement")+" for these events will be deleted too, so the stock counts change back.":"")+(pls.length?"\n\n"+pl(pls.length,"picklist")+" linked to them will be kept but unlinked.":"")+(tks.length?"\n\n"+pl(tks.length,"task")+" for these events will be deleted too.":"")+"\n\nThis cannot be undone."))return;
+    delEvTasks(tks);for(const [mid] of mv)await del("movements",mid);for(const [pid,x] of pls)await put("picklists",pid,{...x,eventId:""});for(const i of ids){try{delete openEv[i]}catch(e){}await del("events",i)}fin(m,pl(ids.length,"event")+" deleted.");return}}
+  if(a==="tkdone"||a==="tkopen"){ids.forEach(i=>put("tasks",i,{...S.tasks[i],status:a==="tkdone"?"done":"todo",doneAt:a==="tkdone"?Date.now():0}));fin(m,pl(ids.length,"task")+(a==="tkdone"?" marked done.":" reopened."));return}
   if(a==="mkpl"){let n=0,skip=0;
    if(m==="inv"){ids.forEach(k=>{const v=S.invoices[k],ev=Object.entries(S.events).filter(([,e])=>(e.client||"").trim().toLowerCase()===(v.customer||"").trim().toLowerCase()&&e.end>=today());put("picklists",rid(),{number:nextNo("picklists","PL"),eventId:ev.length===1?ev[0][0]:"",invoice:v.number,customer:v.customer||"",notes:"",lines:[],status:"draft",outDate:today(),created:Date.now()});n++})}
    else{ids.forEach(i=>{const e=S.events[i],r=Object.entries(e.reservations||{});if(!r.length&&!(e.extras||[]).length){skip++;return}
@@ -3155,4 +3218,16 @@ async function preload(){if(!idb)return;let L=await preList();prePaint();
  PRE.run=false;await preList();prePaint();if($("cnt")&&!$("cnt").classList.contains("hide")&&typeof ctOffline==="function")ctOffline(false)}
 $("preGo").onclick=()=>{PRE.bad.clear();PRE.err="";if(online())syncNow(true);preload()};
 addEventListener("offline",prePaint);addEventListener("online",()=>preload());
+
+/* 1.31.0: tasks page */
+document.addEventListener("click",e=>{const T=e.target;if(!T.closest)return;let b;
+ if(b=T.closest("[data-txf]")){TX.keep.clear();TX.f=TX.f===b.dataset.txf?"open":b.dataset.txf;if(VW.tk==="board")setView("tk","list");else renderTK();return}
+ if(b=T.closest("[data-txn]")){openTask(null,{});return}
+ if(b=T.closest("[data-txd]")){txDone(b.dataset.txd);return}
+ if(T.closest("input,button,a,select"))return;
+ if(b=T.closest("#tkt tr[data-bid]"))openTask(b.dataset.bid)});
+$("txf").onchange=e=>{TX.keep.clear();TX.f=e.target.value;renderTK()};$("txw").onchange=()=>{renderTK();renderBoards()};$("txq").oninput=()=>{renderTK();renderBoards()};
+$("txgen").onclick=()=>$("pgen").click();$("txplan").onclick=()=>showTab("plan");
+{const _s=showTab;showTab=function(t){if(t==="tk"){TX.keep.clear();}const r=_s.apply(this,arguments);if(t==="tk")renderTK();return r}}
+navGroups();
 </script></body></html>
