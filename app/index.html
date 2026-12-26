@@ -1257,7 +1257,8 @@ function parseInvoices(text){const t=text.trim(),num=v=>parseFloat(String(v??"")
  const out=new Map();
  rows.forEach(o=>{const number=String(o.number||o.id).trim();if(!number)return;const key=String(o.id||number).replace(/[^\w.\-]/g,"_"),status=String(o.status||"").trim(),total=num(o.total);
   if(out.has(key))return;
-  const bal=(o.balance===undefined||o.balance==="")?(/^paid$/i.test(status)?0:total):num(o.balance);
+  if(/^(void|voided|deleted|delete)$/i.test(status))return; /* voided or deleted in Zoho Books: not an invoice any more */
+  const bal=/^paid$/i.test(status)?0:(o.balance===undefined||o.balance==="")?total:num(o.balance);
   out.set(key,{key,bill:String(o.bill||"").trim(),zid:String(o.id||"").trim(),url:String(o.url||"").trim(),number,customer:String(o.customer||"").trim(),date:isoDate(o.date),due:isoDate(o.due),total,balance:bal,status,currency:String(o.currency||"").trim()})});
  return[...out.values()]}
 async function doInv(text){const out=$("invm");let L;
@@ -2004,8 +2005,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.28.2";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.28.3";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.28.3","26 Dec 2026",["Invoices: an invoice that is voided or deleted in Zoho Books disappears from the app","Invoices: a paid invoice always shows a balance of 0"]],
  ["1.28.2","26 Dec 2026",["Category, sub-category and unit now have a real dropdown, with a search and a way to add a new one","Stock count: void a count. It stays in the list as Voided, and a finished one gives back the stock changes it made","Stock count: two counts started on two devices no longer keep the same number"]],
  ["1.28.1","26 Dec 2026",["New item and Edit item: the sub-category list only shows the sub-categories of the chosen category"]],
  ["1.28.0","26 Dec 2026",["Stock count: count the store and see the latest count next to the new count, by category, with search. Works with no internet","Stock count: add items that are not in the list, with photo, description, category and SKU, or take a photo of an item that has none","Stock count: check the differences, then update the inventory in one step. Every finished count is kept with a report","Phone: the top bar stays in place while you scroll, on every page","Dates: after midnight, new records get today's date in Mauritius instead of yesterday's"]],
