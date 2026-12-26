@@ -905,11 +905,13 @@ input[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
  #st tr[data-id] td:nth-child(5)::before{content:"On hand"!important}#st tr[data-id] td:nth-child(6)::before{content:"In store"!important}#st tr[data-id] td:nth-child(7)::before{content:"Free"!important}
  #st tr[data-id] td:nth-child(5) .mu{display:none}
 }
+#preB .ctof{margin:0 0 16px}#preS .ctof{margin:0}
+@media(max-width:760px){#preB .ctof{margin:14px 14px 0}}
 </style></head><body><div class="app"><aside class="sb"><div class="brand"><div class="logo">E</div><div><b id="bn">Everafter Events</b><span>Inventory</span></div></div>
 <nav><button data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg> Home</button><button data-t="stock" class="on"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Inventory</button><button data-t="cnt"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h3M8.5 16h3M14 11.5l1 1 1.8-2M14 15.5l1 1 1.8-2"/></svg> Stock count</button><button data-t="events"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Events</button><button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> Calendar</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h8M7 12h10M10 18h10"/><path d="M4 3v18"/></svg> Planner</button><button data-t="inv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Invoices</button><button data-t="pl"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg> Picklists</button><button data-t="rp"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg> Repairs</button><button data-t="moves"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg> Movements</button><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></nav></aside>
 <main class="mn"><header class="tb"><button type="button" id="mham" aria-label="Menu"></button><div class="tbt"><h2 id="pt">Inventory</h2><div id="pdt" class="mu"></div></div><div class="tbr"><span id="note" class="msg"></span><button type="button" id="medit" aria-label="Edit"></button><button type="button" id="msrch" aria-label="Search"></button><button type="button" id="mmore" aria-label="More"></button><button class="g" id="syn" type="button" title="Sync now">Sync</button></div></header><div class="bd2">
 
-<section id="home" class="hide"><div id="homec"></div></section>
+<section id="home" class="hide"><div id="preB"></div><div id="homec"></div></section>
 
 <section id="stock">
  <div class="card flush">
@@ -936,6 +938,7 @@ input[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
  <div class="card dtcard"><h3>Display and shortcuts (desktop)</h3><div class="row" style="align-items:end"><label>Row density<select id="dtden"><option value="">Comfortable</option><option value="c">Compact</option></select></label><button class="g" type="button" id="dtrst">Reset columns and sorting</button><button class="g" type="button" id="dtkb">Keyboard shortcuts</button></div><p class="mu" style="font-size:13px;margin:10px 0 0">Click a column heading to sort. Use the Columns button above a list to show or hide columns. Press <b>?</b> anywhere to see the shortcuts.</p></div>
 <div class="card"><h3>About and version history</h3><div class="row" style="margin-bottom:10px"><b id="vcur"></b><span id="vst" class="msg"></span><button class="g" type="button" id="vchk">Check for updates</button><button class="b hide" type="button" id="vrel">Reload to update</button></div><div id="vlog"></div></div>
 <div class="card" id="usrc"><div id="usrb"></div></div>
+<div class="card"><h3>Works offline</h3><div id="preS"></div><div class="row" style="margin-top:10px"><button class="g" id="preGo" type="button">Check and download now</button></div></div>
 <div class="card"><h3>Data</h3><p class="mu" style="margin:0 0 10px">Download your item list as a CSV file (same columns as the importer), or a full backup of everything in the app as a JSON file. Photos stay in Google Drive and are not included.</p><div class="row"><button class="g" id="ex" type="button">Export items (CSV)</button><button class="g" id="exall" type="button">Download full backup (JSON)</button></div></div>
 </section>
 
@@ -1018,6 +1021,8 @@ let lastWarn="",idb=null,syncing=false,syncTimer=null,lastErr="",lastSync=0;cons
 const idbp=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("everafter",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("rec",{keyPath:["c","id"]});d.createObjectStore("meta",{keyPath:"k"});d.createObjectStore("photos",{keyPath:"id"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 const tx=(st,mode)=>idb.transaction(st,mode||"readonly").objectStore(st);
+/* only photos still waiting to be sent (their ids start with tmp_), never the whole library */
+const tmpPh=()=>idbp(tx("photos").getAll(IDBKeyRange.bound("tmp_","tmp_\uffff")));
 const saveMeta=(k,v)=>{if(idb)tx("meta","readwrite").put({k,v})};
 const getMeta=async k=>{const r=await idbp(tx("meta").get(k));return r?r.v:undefined};
 function saveRec(c,id,data,deleted){if(c==="invoices"){saveMeta("invoices",S.invoices);return}if(idb)tx("rec","readwrite").put({c,id,updated:Date.now(),deleted:deleted?1:0,data,dirty:1})}
@@ -1030,20 +1035,23 @@ var VH={};
 function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phPump()}return""}
 const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
 function phPaint(){if(!phT)phT=setTimeout(()=>{phT=0;render()},200)}
-async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(p&&p.to){phBusy.delete(id);await photoMoves();return}if(!p&&online()&&CFG.url){const r=await api({action:"photo_get",id});p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p))}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
+/* one download per photo, whoever asks for it: a list on screen or the offline copy */
+const phGo=new Map();
+function phGet(id){if(!phGo.has(id))phGo.set(id,(async()=>{try{const r=await api({action:"photo_get",id});if(!r.b64)throw new Error("not found");const p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p));preCount();return p}finally{phGo.delete(id)}})());return phGo.get(id)}
+async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(p&&p.to){phBusy.delete(id);await photoMoves();return}if(!p&&online()&&CFG.url){p=await phGet(id)}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
 async function api(body,n=0){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();
  /* the server can also answer "login required" when Google Sheets was briefly busy: try again before signing anyone out */
  if(j.error==="login required"&&n<2&&(SESS()||{}).token&&body.action!=="forgot"){await new Promise(z=>setTimeout(z,2000*(n+1)));return api(body,n+1)}
  if(j.error)throw new Error(j.error==="unauthorized"?"Wrong access key":j.error);return j}
 const schedSync=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),2500);updSyn()};
 async function updSyn(){const b=$("syn");if(!b||!idb)return;
- const n=(await idbp(tx("rec").getAll())).filter(r=>r.dirty).length+(await idbp(tx("photos").getAll())).filter(p=>p.pending).length;let t,bad=false;
+ const n=(await idbp(tx("rec").getAll())).filter(r=>r.dirty).length+(await tmpPh()).filter(p=>p.pending).length;let t,bad=false;
  if(syncing)t="Syncing\u2026";else if(!CFG.url)t="Not connected";else if(!online())t="Offline"+(n?" \u00b7 "+n+" pending":"");else if(lastErr){t="Sync failed";bad=true}else t=n?"Sync \u00b7 "+n+" pending":(lastSync?"Synced "+new Date(lastSync).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"Sync");
  b.textContent=t;b.style.color=bad?"var(--bad)":"";
  const s=$("cfs");if(s)s.innerHTML=(lastWarn&&!lastErr?`<span class="warn">${esc(lastWarn)}</span><br>`:"")+(lastErr?`<span class="bad">${esc(lastErr)}</span>`:CFG.url?`${online()?"Online":"Offline"}. ${n} change${n===1?"":"s"} waiting to sync.${lastSync?" Last sync "+new Date(lastSync).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})+".":""}`:"Not connected yet.")}
 let S0full=0;
 /* a photo can be uploaded by another tab of the same browser: rows {id:tmp,to:real} tell this tab which id the photo got */
-async function photoMoves(){const mv=new Map((await idbp(tx("photos").getAll())).filter(p=>p.to).map(p=>[p.id,p.to]));if(!mv.size)return;const f=x=>mv.get(x)||x,h=a=>(a||[]).some(x=>mv.has(x));let n=0;
+async function photoMoves(){const mv=new Map((await tmpPh()).filter(p=>p.to).map(p=>[p.id,p.to]));if(!mv.size)return;const f=x=>mv.get(x)||x,h=a=>(a||[]).some(x=>mv.has(x));let n=0;
  const sv=(c,id,d)=>{S[c][id]=d;saveRec(c,id,d,0);n++};
  for(const [id,it] of Object.entries(S.items))if(mv.has(it.photo))sv("items",id,{...it,photo:f(it.photo)});
  for(const [id,ev] of Object.entries(S.events))if(h(ev.photos)||h(ev.videos)){const mn={};for(const k in ev.mnotes||{})mn[f(k)]=ev.mnotes[k];sv("events",id,{...ev,photos:(ev.photos||[]).map(f),videos:(ev.videos||[]).map(f),mnotes:mn})}
@@ -1064,7 +1072,7 @@ async function syncRun(manual){
   {const ss=SESS();if(ss&&!ss.token&&ss.ph){const r=await api({action:"login",name:ss.name,ph:ss.ph});if(r.ok){ss.token=r.token;delete ss.ph;ss.role=r.user.role;ss.rsnap=r.user.roleData;setSess(ss)}else{setSess(null);throw new Error("login required")}}}
   await photoMoves();
   let phW="";
-  for(const p of (await idbp(tx("photos").getAll())).filter(x=>x.pending)){
+  for(const p of (await tmpPh()).filter(x=>x.pending)){
    let r;if(p.blob){try{r=await uploadVideo(p)}catch(x){phW="A video could not be uploaded yet ("+String(x&&x.message||x).slice(0,100)+"). It stays on this device and is retried on the next sync.";say("");continue}}
    else try{r=await api({action:"photo_put",b64:p.b64,mime:p.mime,name:p.id})}catch(x){const t=String(x&&x.message||x);if(x instanceof TypeError||/login required|access key|^Server error \d/.test(t))throw x;phW="A photo could not be uploaded ("+t.slice(0,100)+"). It stays on this device and is retried on the next sync.";continue}
    await idbp(tx("photos","readwrite").put(p.blob?{id:r.id,mime:p.mime,blob:p.blob,video:1}:{id:r.id,mime:p.mime,b64:p.b64}));await idbp(tx("photos","readwrite").put({id:p.id,to:r.id}));
@@ -1089,7 +1097,7 @@ async function syncRun(manual){
   if(Array.isArray(res.item_list))applyItemList(res.item_list);
   saveMeta("since",res.now);lastSync=Date.now();saveMeta("lastSync",lastSync);
  }catch(e){lastErr=String(e&&e.message||e);if(lastErr==="login required"){ls("ev_auth","1");const ss=SESS();if(ss){ss.token="";delete ss.ph;setSess(ss)}lastErr="";syncing=false;updSyn();gate("Please sign in again. Your changes on this device are kept.");return}}
- syncing=false;render();updSyn()}
+ syncing=false;render();updSyn();if(!lastErr)preload()}
 
 const $=id=>document.getElementById(id),lday=t=>{const d=new Date(t);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},today=()=>lday(Date.now());
 const rid=()=>Math.random().toString(36).slice(2,10);
@@ -2020,7 +2028,7 @@ $("md").value=today();
 render();
 (async()=>{
  try{const r=await fetch("config.json",{cache:"no-store"});if(r.ok){const c=await r.json();if(c&&c.url){const cu=localStorage.getItem("ev_url")||"";if(!cu||(cu===c.url&&c.key&&localStorage.getItem("ev_key")!==c.key)){localStorage.setItem("ev_url",c.url);localStorage.setItem("ev_key",c.key||"");try{gate()}catch(e){}}}}}catch(e){}
- try{await loadLocal()}catch(e){say("This browser blocked local storage, so data will not be kept on this device.")}
+ try{await loadLocal();setTimeout(preload,60)}catch(e){say("This browser blocked local storage, so data will not be kept on this device.")}
  $("cfu").value=CFG.url;$("cfk").value=CFG.key;$("cfd").value=CFG.dev;
  $("syn").onclick=()=>syncNow(true);
  try{const cb=document.createElement("button");cb.type="button";cb.className="g";cb.style.marginTop="10px";cb.textContent="Copy team setup";cb.title="Copies the sync URL and key so they can be built into the app";cb.onclick=async()=>{const t=JSON.stringify({url:CFG.url,key:CFG.key});try{await navigator.clipboard.writeText(t);say("Team setup copied.")}catch(e){prompt("Copy this:",t)}};$("fcfg").after(cb)}catch(e){}
@@ -2044,8 +2052,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.29.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.30.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.30.0","26 Dec 2026",["Works offline: after you sign in, the app downloads everything to the device by itself, photos included. Home and Settings show the progress","New app icon: stacked boxes"]],
  ["1.29.0","26 Dec 2026",["Inventory on the phone: shorter rows, so more items fit on the screen","Repairs and movements: one item box with photos and a search, and no item is chosen until you pick one","Home: upcoming events are now near the top","Event on the phone: Delete moved into the three-dot menu, and short items show in red","Picklists: the dispatch button now says what it does","Calendar on the phone: the row with the day names is slim"]],
  ["1.28.4","26 Dec 2026",["Invoices on a laptop: the whole table fits, and Links and Delete stay visible","Phone: status labels line up on the right, summary tiles fill the row, and balances no longer break across two lines","Repairs: all the row buttons stay on one line"]],
  ["1.28.3","26 Dec 2026",["Invoices: an invoice that is voided or deleted in Zoho Books disappears from the app","Invoices: a paid invoice always shows a balance of 0"]],
@@ -2910,7 +2919,7 @@ function openCnt(id){CT.show="todo";CT.q="";CT.cat="";ctGo(ctDone(S.filters[id]|
 async function ctOffline(fetchNow){if(!idb)return;
  const c=S.filters[CT.id],need=[...new Set((c?ctItems(c):items()).map(i=>i.photo).filter(Boolean))],have=new Set(await idbp(tx("photos").getAllKeys())),miss=need.filter(p=>!have.has(p));
  CT.off={need:need.length,have:need.length-miss.length};ctOffPaint();
- if(fetchNow&&miss.length&&online()&&CFG.url){miss.forEach(p=>photoSrc(p));let last=miss.length,idle=0;clearInterval(CT.t);
+ if(fetchNow&&miss.length&&online()&&CFG.url){preload();let last=miss.length,idle=0;clearInterval(CT.t);
   CT.t=setInterval(async()=>{const h=new Set(await idbp(tx("photos").getAllKeys())),m=need.filter(p=>!h.has(p)).length;CT.off={need:need.length,have:need.length-m};ctOffPaint();if(m===last)idle++;else{idle=0;last=m}if(!m||idle>20||$("cnt").classList.contains("hide"))clearInterval(CT.t)},1500)}
  if(fetchNow&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 function ctOffHtml(){const o=CT.off,on=online();if(!o)return"";const ready=o.have>=o.need;
@@ -3113,4 +3122,37 @@ function ctRenum(){if(!ctCan())return;const A=ctCounts().sort((a,b)=>(a.created|
  document.addEventListener("input",e=>{if(P&&P.contains(e.target)){e.stopPropagation();list()}},true);
  document.addEventListener("keydown",e=>{if(!P)return;const B=[...P.querySelectorAll("[data-ipv]")];if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();ix=(ix+(e.key==="ArrowDown"?1:-1)+B.length)%(B.length||1);B.forEach((b,i)=>b.classList.toggle("hi",i===ix));if(B[ix])B[ix].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"&&!e.target.closest("[data-ipv],[data-ipc]")){e.preventDefault();e.stopPropagation();const o=B[ix]||(B.length===1&&B[0]);if(o)pick(o.dataset.ipv)}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true)}else if(e.key==="Tab"&&P.classList.contains("cbd"))close()},true);
  addEventListener("scroll",e=>{if(P&&!(e.target.nodeType===1&&P.contains(e.target)))place()},true);addEventListener("resize",place)}
+
+/* 1.30.0: keep a full copy on this device, so the app works with no internet. Records come with every sync; this fetches every photo. */
+const PRE={need:0,have:0,run:false,bad:new Set(),err:""};
+async function preList(){const t=today(),P=new Set(),V=new Set(),ok=x=>x&&!/^tmp_/.test(x);
+ for(const i of Object.values(S.items))if(ok(i.photo))P.add(i.photo);
+ for(const e of Object.values(S.events)){(e.photos||[]).filter(ok).forEach(x=>P.add(x));if((e.end||"")>=t)(e.videos||[]).filter(ok).forEach(x=>V.add(x))}
+ for(const r of Object.values(S.repairs))(r.photos||[]).filter(ok).forEach(x=>P.add(x));
+ const h=new Set(await idbp(tx("photos").getAllKeys())),ph=[...P].filter(x=>!h.has(x)),vd=[...V].filter(x=>!h.has(x)&&!P.has(x));
+ PRE.need=P.size+V.size;PRE.v=V.size;PRE.have=PRE.need-ph.length-vd.length;return{ph,vd}}
+function preHtml(set){const left=PRE.need-PRE.have,miss=[...PRE.bad].length,n=PRE.need,w=PRE.v?"photos and videos":n===1?"photo":"photos";
+ if(!CFG.url||(authOn()&&!SESS()))return set?'<p class="mu" style="margin:0">Sign in and sync once. The app then downloads everything to this device.</p>':"";
+ if(PRE.err==="full")return'<div class="ctof off"><b>This device is full.</b> '+left+" photos could not be saved. Free some space, then open the app again.</div>";
+ if(left<=miss)return set?`<div class="ctof ok" style="margin:0"><b>Ready to work offline.</b> Your items, events, picklists and invoices${n?`, and ${n-miss===1?"1 photo":"all "+(n-miss)+" "+w},`:""} are on this device.${miss?` ${miss} could not be found in Google Drive.`:""}</div>`:"";
+ if(!online())return`<div class="ctof off"><b>No internet.</b> The app works, but ${left} ${left===1?"photo is":"photos are"} not on this device yet. Go online once to get ${left===1?"it":"them"}.</div>`;
+ return`<div class="ctof"><b>Saving everything on this device\u2026</b> ${PRE.have} of ${n} ${w}. Keep the app open and stay online until this is finished.<div class="ctbar"><i style="width:${n?Math.round(100*PRE.have/n):100}%"></i></div></div>`}
+function prePaint(){const a=$("preB"),b=$("preS");if(a)a.innerHTML=preHtml(false);if(b)b.innerHTML=preHtml(true)}
+let preT=0;function preCount(){if(!preT)preT=setTimeout(async()=>{preT=0;try{await preList();prePaint()}catch(e){}},300)}
+async function preload(){if(!idb)return;let L=await preList();prePaint();
+ if(PRE.run||!online()||!CFG.url||(authOn()&&(!SESS()||deadSess())))return;
+ const todo=()=>L.ph.filter(x=>!PRE.bad.has(x)).length+L.vd.filter(x=>!PRE.bad.has(x)).length;if(!todo())return;
+ PRE.run=true;PRE.err="";
+ const go=async()=>{L=await preList();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  let wl=null;try{wl=await navigator.wakeLock.request("screen")}catch(e){}
+  let stop=false;const Q=L.ph.filter(x=>!PRE.bad.has(x));
+  const one=async id=>{for(let n=0;;n++){if(stop)return;try{if(!await idbp(tx("photos").getKey(id)))await phGet(id);return}
+   catch(e){const m=String(e&&e.message||e);if(e&&e.name==="QuotaExceededError"){PRE.err="full";stop=true;return}if(/login required|access key/.test(m)||!online()){stop=true;return}if(/not found|does not exist|no item with/i.test(m)||n>=2){if(e instanceof TypeError){stop=true;return}PRE.bad.add(id);return}await new Promise(z=>setTimeout(z,1500*(n+1)))}}};
+  await Promise.all([0,1,2,3].map(async()=>{while(Q.length&&!stop)await one(Q.shift())}));
+  for(const id of L.vd){if(stop||PRE.bad.has(id))continue;try{await getVideo(id);if(!await idbp(tx("photos").getKey(id)))PRE.bad.add(id)}catch(e){if(!online())break;PRE.bad.add(id)}preCount()}
+  if(wl)wl.release().catch(()=>{})};
+ try{if(navigator.locks)await navigator.locks.request("ev_preload",{ifAvailable:true},l=>l?go():null);else await go()}catch(e){}
+ PRE.run=false;await preList();prePaint();if($("cnt")&&!$("cnt").classList.contains("hide")&&typeof ctOffline==="function")ctOffline(false)}
+$("preGo").onclick=()=>{PRE.bad.clear();PRE.err="";if(online())syncNow(true);preload()};
+addEventListener("offline",prePaint);addEventListener("online",()=>preload());
 </script></body></html>
