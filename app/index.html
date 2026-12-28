@@ -926,6 +926,7 @@ input[data-combo]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
  #tkt .txr td:nth-child(4).mu,#tkt .txr td:nth-child(5) .pill.up{display:none!important}#tkt .txr td:nth-child(5){justify-self:end;text-align:right!important}
  #tk .ltb .lt{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}#tk .ltb .lt #txw{display:block!important;width:auto!important;margin-left:auto;font-size:14px;max-width:46%}
 }
+@media(max-width:760px){#st .psk~br{display:none}#st .psk~.mu{display:block;font-size:13px!important;font-weight:400!important;line-height:1.35;margin-top:1px}}
 </style></head><body><div class="app"><aside class="sb"><div class="brand"><div class="logo">E</div><div><b id="bn">Everafter Events</b><span>Inventory</span></div></div>
 <nav><button data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg> Home</button><div class="ng">Stock</div><button data-t="stock" class="on"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Inventory</button><button data-t="cnt"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h3M8.5 16h3M14 11.5l1 1 1.8-2M14 15.5l1 1 1.8-2"/></svg> Stock count</button><button data-t="moves"><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg> Movements</button><button data-t="rp"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></svg> Repairs</button><div class="ng">Events</div><button data-t="events"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Events</button><button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> Calendar</button><button data-t="tk"><svg viewBox="0 0 24 24"><path d="M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5l1.5 1.5 3-3M12 7h8M12 13h8M12 19h8"/></svg> Tasks</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h8M7 12h10M10 18h10"/><path d="M4 3v18"/></svg> Planner</button><button data-t="pl"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg> Picklists</button><div class="ng">Business</div><button data-t="inv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg> Invoices</button><button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></nav></aside>
 <main class="mn"><header class="tb"><button type="button" id="mham" aria-label="Menu"></button><div class="tbt"><h2 id="pt">Inventory</h2><div id="pdt" class="mu"></div></div><div class="tbr"><span id="note" class="msg"></span><button type="button" id="medit" aria-label="Edit"></button><button type="button" id="msrch" aria-label="Search"></button><button type="button" id="mmore" aria-label="More"></button><button class="g" id="syn" type="button" title="Sync now">Sync</button></div></header><div class="bd2">
@@ -1059,8 +1060,13 @@ function blobUrl(mime,b64){try{const bin=atob(b64),u=new Uint8Array(bin.length);
 const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("Could not read the image"));r.readAsDataURL(b)});
 async function uploadPhoto(file){const b64=await blobB64(await shrink(file)),id="tmp_"+rid();await idbp(tx("photos","readwrite").put({id,mime:"image/jpeg",b64,pending:1}));PH[id]=blobUrl("image/jpeg",b64);return id}
 var VH={};
-function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phPump()}return""}
-const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
+function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phSoon(0)}return""}
+/* photos on the screen come first; the others follow a few at a time, so the app stays quick */
+const phQ=[];let phN=0,phT=0,phV=0,phSc=0,phK=0;
+function phSoon(ms){if(!phSc)phSc=setTimeout(()=>{phSc=0;phFirst();phPump()},ms)}
+function phFirst(){phV=0;if(!phQ.length)return;const V=new Set();document.querySelectorAll("[data-phw]").forEach(e=>{const q=e.getBoundingClientRect();if(q.height&&q.bottom>-150&&q.top<innerHeight+300)V.add(e.dataset.phw)});const a=phQ.filter(x=>V.has(x)),b=phQ.filter(x=>!V.has(x));phQ.length=0;phQ.push(...a,...b);phV=a.length}
+addEventListener("scroll",()=>{if(phQ.length)phSoon(60)},true);
+function phPump(){while(phN<4&&phQ.length){if(phV<1&&phK)return;const id=phQ.shift(),v=phV>0;if(v)phV--;phN++;loadPhoto(id).finally(()=>{phN--;if(phV>0||phN)return phPump();if(!phK)phK=setTimeout(()=>{phK=0;phPump()},v?150:12)})}}
 /* a loaded photo goes into the places that wait for it; the lists are not drawn again */
 const phNew=new Set();
 function phPaint(id){phNew.add(id);if(!phT)phT=setTimeout(()=>{phT=0;const L=[...phNew];phNew.clear();
@@ -2114,8 +2120,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.31.1";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.31.2";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.31.2","28 Dec 2026",["Photos you are looking at load first","Inventory on the phone: no empty gap above an item's description"]],
  ["1.31.1","28 Dec 2026",["Lists no longer blink or redraw while photos load: each photo appears in its place","The labels under each item stay on screen","A sync redraws the lists only when something changed"]],
  ["1.31.0","26 Dec 2026",["New Tasks page: late, today and coming tasks in one list or board. Mark done, filter by person, select many","Home: tapping late tasks opens them","The menu is in groups: Stock, Events and Business","Deleting an event also deletes its tasks"]],
  ["1.30.0","26 Dec 2026",["Works offline: after you sign in, the app downloads everything to the device by itself, photos included. Home and Settings show the progress","New app icon: stacked boxes"]],
