@@ -1061,11 +1061,17 @@ async function uploadPhoto(file){const b64=await blobB64(await shrink(file)),id=
 var VH={};
 function photoSrc(id){if(PH[id])return PH[id];if(idb&&!phBusy.has(id)){phBusy.add(id);phQ.push(id);phPump()}return""}
 const phQ=[];let phN=0,phT=0;function phPump(){while(phN<4&&phQ.length){const id=phQ.shift();phN++;loadPhoto(id).finally(()=>{phN--;phPump()})}}
-function phPaint(){if(!phT)phT=setTimeout(()=>{phT=0;render()},200)}
+/* a loaded photo goes into the places that wait for it; the lists are not drawn again */
+const phNew=new Set();
+function phPaint(id){phNew.add(id);if(!phT)phT=setTimeout(()=>{phT=0;const L=[...phNew];phNew.clear();
+ const W=new Map();document.querySelectorAll("[data-phw]").forEach(e=>{const k=e.dataset.phw;W.has(k)?W.get(k).push(e):W.set(k,[e])});
+ for(const id of L){const u=PH[id];if(!u)continue;
+  (W.get(id)||[]).forEach(e=>{const im=document.createElement("img"),c=e.className.replace(/\bph0?\b/g,"").trim();if(c)im.className=c;im.alt="";im.dataset.pv=e.classList.contains("rth")?id:"1";if(e.dataset.cap)im.dataset.cap=e.dataset.cap;im.style.cursor="zoom-in";im.src=u;e.replaceWith(im)});
+  document.querySelectorAll('img[data-pv="'+CSS.escape(id)+'"]').forEach(im=>{if(!im.getAttribute("src"))im.src=u})}},120)}
 /* one download per photo, whoever asks for it: a list on screen or the offline copy */
 const phGo=new Map();
 function phGet(id){if(!phGo.has(id))phGo.set(id,(async()=>{try{const r=await api({action:"photo_get",id});if(!r.b64)throw new Error("not found");const p={id,mime:r.mime,b64:r.b64};await idbp(tx("photos","readwrite").put(p));preCount();return p}finally{phGo.delete(id)}})());return phGo.get(id)}
-async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(p&&p.to){phBusy.delete(id);await photoMoves();return}if(!p&&online()&&CFG.url){p=await phGet(id)}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint()}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
+async function loadPhoto(id){let ok=false;try{let p=await idbp(tx("photos").get(id));if(p&&p.to){phBusy.delete(id);await photoMoves();return}if(!p&&online()&&CFG.url){p=await phGet(id)}if(p){PH[id]=blobUrl(p.mime,p.b64);ok=true;phPaint(id)}}catch(e){}setTimeout(()=>phBusy.delete(id),ok?0:60000)}
 async function api(body,n=0){const r=await fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:CFG.key,token:(SESS()||{}).token||"",...body})});if(!r.ok)throw new Error("Server error "+r.status);const j=await r.json();
  /* the server can also answer "login required" when Google Sheets was briefly busy: try again before signing anyone out */
  if(j.error==="login required"&&n<2&&(SESS()||{}).token&&body.action!=="forgot"){await new Promise(z=>setTimeout(z,2000*(n+1)));return api(body,n+1)}
@@ -1088,13 +1094,14 @@ async function syncNow(manual){
  if(syncing)return;
  if(!navigator.locks)return syncRun(manual);
  return navigator.locks.request("ev_sync",{ifAvailable:!manual},l=>l?syncRun(manual):(schedSync(),null))}
+let dayDrawn="";
 async function syncRun(manual){
  if(syncing)return;
  if(authOn()&&!SESS()){return}
  if(authOn()&&deadSess()&&online()){if($("lgn").classList.contains("hide"))gate();updSyn();return}
  if(!CFG.url||!CFG.key){if(manual)say("Add the sync URL and access key in Settings first.");updSyn();return}
  if(!online()){if(manual)say("You are offline. Changes are saved on this device and will sync later.");updSyn();return}
- syncing=true;lastErr="";updSyn();
+ syncing=true;lastErr="";updSyn();let ch=dayDrawn!==today();
  try{
   {const ss=SESS();if(ss&&!ss.token&&ss.ph){const r=await api({action:"login",name:ss.name,ph:ss.ph});if(r.ok){ss.token=r.token;delete ss.ph;ss.role=r.user.role;ss.rsnap=r.user.roleData;setSess(ss)}else{setSess(null);throw new Error("login required")}}}
   await photoMoves();
@@ -1113,18 +1120,18 @@ async function syncRun(manual){
   for(const c of ["items","events","movements","itemlog","settings","picklists","repairs","filters","tasks","resources","roles","invdel"])for(const row of (res[c]||[])){
    const loc=await idbp(tx("rec").get([c,row.id]));if(loc&&loc.dirty&&loc.updated>row.updated)continue;
    await idbp(tx("rec","readwrite").put({c,id:row.id,updated:row.updated,deleted:row.deleted?1:0,data:row.data,dirty:0}));
-   if(row.deleted)delete S[c][row.id];else S[c][row.id]=row.data}
+   if(row.deleted)delete S[c][row.id];else S[c][row.id]=row.data;ch=true}
   for(const r of dirty){const cu=await idbp(tx("rec").get([r.c,r.id]));if(cu&&cu.dirty&&cu.updated===r.updated)await idbp(tx("rec","readwrite").put({...cu,dirty:0}))}
-  if(Array.isArray(res.invoices)){const m={};parseInvoices(JSON.stringify(res.invoices)).forEach(v=>{const d={...v};delete d.key;m[v.key]=d});S.invoices=m;saveMeta("invoices",m)}
+  if(Array.isArray(res.invoices)){const m={};parseInvoices(JSON.stringify(res.invoices)).forEach(v=>{const d={...v};delete d.key;m[v.key]=d});if(JSON.stringify(m)!==JSON.stringify(S.invoices))ch=true;S.invoices=m;saveMeta("invoices",m)}
   lastWarn=res.item_list_error?"Item list: "+res.item_list_error:(res.item_list===undefined?"Item list: the Google Sheet script has not been updated yet (deploy the new Code.gs as a new version).":"");if(phW)lastWarn=phW;
-  if(res.auth===true&&!authOn())ls("ev_auth","1");
-  if(res.auth===false&&authOn()){ls("ev_auth",null);setSess(null)}
-  if(res.me){const ss=SESS();if(ss&&(ss.role!==res.me.role)){ss.role=res.me.role;setSess(ss)}}
-  if(res.denied){say(res.denied+" change"+(res.denied===1?" was":"s were")+" not saved: your role cannot change those records.");setTimeout(()=>say(""),8000)}
+  if(res.auth===true&&!authOn()){ls("ev_auth","1");ch=true}
+  if(res.auth===false&&authOn()){ls("ev_auth",null);setSess(null);ch=true}
+  if(res.me){const ss=SESS();if(ss&&(ss.role!==res.me.role)){ss.role=res.me.role;setSess(ss);ch=true}}
+  if(res.denied){ch=true;say(res.denied+" change"+(res.denied===1?" was":"s were")+" not saved: your role cannot change those records.");setTimeout(()=>say(""),8000)}
   if(Array.isArray(res.item_list))applyItemList(res.item_list);
   saveMeta("since",res.now);lastSync=Date.now();saveMeta("lastSync",lastSync);
  }catch(e){lastErr=String(e&&e.message||e);if(lastErr==="login required"){ls("ev_auth","1");const ss=SESS();if(ss){ss.token="";delete ss.ph;setSess(ss)}lastErr="";syncing=false;updSyn();gate("Please sign in again. Your changes on this device are kept.");return}}
- syncing=false;render();updSyn();if(!lastErr)preload()}
+ syncing=false;if(ch)render();updSyn();if(!lastErr)preload()}
 
 const $=id=>document.getElementById(id),lday=t=>{const d=new Date(t);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},today=()=>lday(Date.now());
 const rid=()=>Math.random().toString(36).slice(2,10);
@@ -1152,7 +1159,7 @@ const ISRCH='<svg class="ipi" viewBox="0 0 24 24" aria-hidden="true"><circle cx=
 const iselPool=id=>id==="mi"?items().filter(i=>i.active!==false):items().filter(i=>i.active!==false||i.id===$("rpi").value);
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="mi"||id==="rpi")iselInfo(id)});
 function keepSel(sel,html){const v=sel.value;sel.innerHTML=html;if([...sel.options].some(o=>o.value===v))sel.value=v}
-function render(){
+function render(){dayDrawn=today();
  const its=items();
  $("cats").innerHTML=[...new Set(its.map(i=>i.category).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");$("subcats").innerHTML=[...new Set(its.map(i=>i.subcategory).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
  renderList();
@@ -1169,7 +1176,7 @@ function render(){
  if(typeof renderPlan==="function"&&!$("plan").classList.contains("hide"))renderPlan();if(typeof renderEvD==="function"&&!$("evd").classList.contains("hide")&&emode==="view")renderEvD();applySettings();document.querySelectorAll(".pf").forEach(l=>l.classList.toggle("hide",!assets));
 }
 let cur=null;
-const ph=(it,z)=>it.photo&&photoSrc(it.photo)?`<img class="th ${z}" data-pv="1" data-cap="${esc(it.name)}" title="Click to enlarge" src="${photoSrc(it.photo)}" alt="" style="cursor:zoom-in">`:`<span class="th ph ${z}">${esc((it.name||"?").trim().charAt(0).toUpperCase())}</span>`;
+const ph=(it,z)=>it.photo&&photoSrc(it.photo)?`<img class="th ${z}" data-pv="1" data-cap="${esc(it.name)}" title="Click to enlarge" src="${photoSrc(it.photo)}" alt="" style="cursor:zoom-in">`:`<span class="th ph ${z}"${it.photo?` data-phw="${esc(it.photo)}" data-cap="${esc(it.name)}"`:""}>${esc((it.name||"?").trim().charAt(0).toUpperCase())}</span>`;
 const lowT=()=>+((S.settings.main||{}).low)||0;
 const money=v=>{const c=(S.settings.main||{}).cur;return(c?c+" ":"")+v};
 function shrink(file,max=900){return new Promise((res,rej)=>{const rd=new FileReader();rd.onerror=()=>rej(new Error("Could not read that file"));rd.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("That file is not a readable image"));im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("Image conversion failed")),"image/jpeg",.82)};im.src=rd.result};rd.readAsDataURL(file)})}
@@ -1277,7 +1284,7 @@ function renderItem(){
  if(itab==="overview"){
   const first=lg.length?lg[lg.length-1].ts:it.created,st0=avFrom||t,days=Array.from({length:avN},(_,i)=>{const d=new Date(st0+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)}),
   mrow=(()=>{let o="",i=0;while(i<days.length){const m=days[i].slice(0,7);let j=i;while(j<days.length&&days[j].slice(0,7)===m)j++;o+=`<th colspan="${j-i}" style="text-align:left;padding-left:8px">${new Date(m+"-01T00:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})}</th>`;i=j}return o})();
-  body=`<div class="sec"><div class="ov2"><div><h4>Item information</h4><dl class="kv">${kv("SKU",it.sku)}${kv("Unit",it.unit)}${kv("Category",it.category)}${kv("Rate",it.price?money(it.price):"")}${kv("Reorder level",it.reorder?String(it.reorder):"")}${kv("Description",it.description)}${kv("Created",first&&+new Date(first)>9e11?new Date(first).toLocaleDateString("en-GB",{dateStyle:"medium"}):"")}</dl></div><div class="phbox" id="phb2" title="Drop an image here to replace it" style="cursor:pointer">${it.photo&&photoSrc(it.photo)?`<img src="${photoSrc(it.photo)}" alt="" data-pv="1" data-cap="${esc(it.name)}" style="cursor:zoom-in">`:`<div class="ph0">${esc((it.name||"?").trim().charAt(0).toUpperCase())}<small>Drop an image here<br>or click to add</small></div>`}</div></div></div>
+  body=`<div class="sec"><div class="ov2"><div><h4>Item information</h4><dl class="kv">${kv("SKU",it.sku)}${kv("Unit",it.unit)}${kv("Category",it.category)}${kv("Rate",it.price?money(it.price):"")}${kv("Reorder level",it.reorder?String(it.reorder):"")}${kv("Description",it.description)}${kv("Created",first&&+new Date(first)>9e11?new Date(first).toLocaleDateString("en-GB",{dateStyle:"medium"}):"")}</dl></div><div class="phbox" id="phb2" title="Drop an image here to replace it" style="cursor:pointer">${it.photo&&photoSrc(it.photo)?`<img src="${photoSrc(it.photo)}" alt="" data-pv="1" data-cap="${esc(it.name)}" style="cursor:zoom-in">`:`<div class="ph0"${it.photo?` data-phw="${esc(it.photo)}" data-cap="${esc(it.name)}"`:""}>${esc((it.name||"?").trim().charAt(0).toUpperCase())}<small>Drop an image here<br>or click to add</small></div>`}</div></div></div>
   <div class="sec"><h4>Stock</h4><div class="tiles"><div><b>${it.total}</b><span class="mu">Stock on hand</span></div><div><b>${site}</b><span class="mu">Out on site</span></div><div><b>${inW}</b><span class="mu">In warehouse</span></div><div><b class="${rq?"warn":""}">${rq}</b><span class="mu">In repair</span></div><div><b>${committed}</b><span class="mu">Committed (upcoming)</span></div><div title="${avail<0?"Upcoming events need more than you have in the warehouse":"Pieces not reserved by upcoming events"}"><b class="${avail<0?"bad":"ok"}">${avail<0?-avail:avail}</b><span class="mu">${avail<0?"Short for upcoming events":"Free to book"}</span></div></div>${low?`<p class="warn" style="margin:10px 0 0">\u25B2 Warehouse stock is at or below the reorder level.</p>`:""}</div>
   <div class="sec"><h4>Availability</h4><div class="row" style="margin-bottom:8px"><label style="flex-direction:row;align-items:center;gap:8px">Show<select id="avn">${[[14,"2 weeks"],[30,"1 month"],[60,"2 months"],[90,"3 months"],[180,"6 months"],[365,"12 months"]].map(([n,l])=>`<option value="${n}"${avN===n?" selected":""}>${l}</option>`).join("")}</select></label><label style="flex-direction:row;align-items:center;gap:8px">from<input id="avf" type="date" value="${st0}"></label><button class="g" data-avt="1">Today</button></div><div class="sc"><table class="avt" style="text-align:center"><thead><tr>${mrow}</tr><tr>${days.map(d=>`<th style="text-align:center">${+d.slice(8)}</th>`).join("")}</tr></thead><tbody><tr>${days.map(d=>{const a=it.total-rq-resOn(d);return`<td class="${a<0?"bad":a===0?"warn":"ok"}"><b>${a}</b></td>`}).join("")}</tr></tbody></table></div><p class="mu" style="font-size:12px;margin:6px 0 0">Pieces free to book each day: owned, minus items in repair, minus reserved. Scroll sideways for longer ranges.</p>
   <div class="chk"><label>Check availability from<input id="af" type="date" value="${chk.f}"></label><label>to<input id="at" type="date" value="${chk.t}"></label><span id="ar">${availHtml()}</span></div></div>`}
@@ -1287,7 +1294,7 @@ function renderItem(){
  else{
   needNames(lg.map(x=>x.by));
   body=`<div class="sc"><table><thead><tr><th>Date</th><th>Action</th><th>Details</th><th>By</th></tr></thead><tbody>${lg.map(x=>`<tr><td>${new Date(x.ts).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</td><td><b>${esc(x.action)}</b></td><td class="mu" style="white-space:normal">${esc(x.detail)}</td><td>${esc(x.by||"")}</td></tr>`).join("")||`<tr><td colspan="4" class="mu" style="padding:18px">No history recorded yet. Changes from now on will appear here.</td></tr>`}</tbody></table></div>`}
- $("ir").innerHTML=`<div class="card flush"><div class="dh"><div class="hero"><div class="hl"><b class="ttl">${esc(it.name)}</b><div class="hp"><span class="pill${act?"":" off"}">${act?"Active":"Inactive"}</span> <span class="mu">${it.sku?"SKU: "+esc(it.sku):""}${it.sku&&it.category?" \u00b7 ":""}${esc(it.category)}</span></div><div class="hs"><div><small>Stock on hand</small><b>${it.total}</b></div><div><small>In warehouse</small><b>${inW}</b></div>${it.price?`<div><small>Rate</small><b>${esc(money(it.price))}</b></div>`:""}</div></div><div class="phbox" id="phb" title="Tap to enlarge, or drop an image to replace it">${it.photo&&photoSrc(it.photo)?`<img src="${photoSrc(it.photo)}" alt="" data-pv="1" data-cap="${esc(it.name)}">`:`<div class="ph0"><span>+ Add<br>image</span></div>`}</div></div><div class="hdr">${ph(it,"md")}<div><b class="ttl">${esc(it.name)}</b> <span class="pill${act?"":" off"}">${act?"Active":"Inactive"}</span><div class="mu">${it.sku?"SKU: "+esc(it.sku):""}${it.sku&&it.category?" \u00b7 ":""}${esc(it.category)}</div></div></div><div class="acts"><button class="g" data-ed="1">Edit</button><button class="g" data-ad="1">Adjust stock</button><button class="g" data-nr="1">Report repair</button><button class="g" data-cl="1">Clone</button><button class="g" data-ia="1">${act?"Mark as inactive":"Mark as active"}</button><button class="g dng" data-dl="1">${armed==="i"+cur?"Confirm delete":"Delete"}</button></div></div><div class="tabs">${[["overview","Details"],["tx","Transactions"],["hist","History"]].map(([k,l])=>`<button data-it="${k}" class="${itab===k?"on":""}">${l}</button>`).join("")}</div><div class="tbd">${body}</div></div>`}
+ $("ir").innerHTML=`<div class="card flush"><div class="dh"><div class="hero"><div class="hl"><b class="ttl">${esc(it.name)}</b><div class="hp"><span class="pill${act?"":" off"}">${act?"Active":"Inactive"}</span> <span class="mu">${it.sku?"SKU: "+esc(it.sku):""}${it.sku&&it.category?" \u00b7 ":""}${esc(it.category)}</span></div><div class="hs"><div><small>Stock on hand</small><b>${it.total}</b></div><div><small>In warehouse</small><b>${inW}</b></div>${it.price?`<div><small>Rate</small><b>${esc(money(it.price))}</b></div>`:""}</div></div><div class="phbox" id="phb" title="Tap to enlarge, or drop an image to replace it">${it.photo&&photoSrc(it.photo)?`<img src="${photoSrc(it.photo)}" alt="" data-pv="1" data-cap="${esc(it.name)}">`:`<div class="ph0"${it.photo?` data-phw="${esc(it.photo)}" data-cap="${esc(it.name)}"`:""}><span>+ Add<br>image</span></div>`}</div></div><div class="hdr">${ph(it,"md")}<div><b class="ttl">${esc(it.name)}</b> <span class="pill${act?"":" off"}">${act?"Active":"Inactive"}</span><div class="mu">${it.sku?"SKU: "+esc(it.sku):""}${it.sku&&it.category?" \u00b7 ":""}${esc(it.category)}</div></div></div><div class="acts"><button class="g" data-ed="1">Edit</button><button class="g" data-ad="1">Adjust stock</button><button class="g" data-nr="1">Report repair</button><button class="g" data-cl="1">Clone</button><button class="g" data-ia="1">${act?"Mark as inactive":"Mark as active"}</button><button class="g dng" data-dl="1">${armed==="i"+cur?"Confirm delete":"Delete"}</button></div></div><div class="tabs">${[["overview","Details"],["tx","Transactions"],["hist","History"]].map(([k,l])=>`<button data-it="${k}" class="${itab===k?"on":""}">${l}</button>`).join("")}</div><div class="tbd">${body}</div></div>`}
 document.addEventListener("input",e=>{const i=e.target.id;if(i==="af"||i==="at"){chk[i==="af"?"f":"t"]=e.target.value;const r=$("ar");if(r)r.innerHTML=availHtml()}});
 document.addEventListener("change",e=>{if(e.target.id==="txf"){txf=e.target.value;renderItem()}});
 
@@ -1515,7 +1522,7 @@ function rpStrip(){$("rpph").innerHTML=rpPh.map((id,i)=>`<span class="pth"><img 
 async function addRpPhotos(files){const m=$("rpm");for(const f of files){try{m.textContent="Adding photo\u2026";const id=await uploadPhoto(f);rpPh.push(id);rpNew.push(id);rpStrip()}catch(x){m.innerHTML=`<span class="bad">${esc(x.message||"Could not add that photo")}</span>`;return}}m.textContent=""}
 $("rpcam").onchange=$("rppick").onchange=e=>{const fs=[...e.target.files];e.target.value="";addRpPhotos(fs)};
 function cancelRepair(){rpNew.forEach(dropPh);rpNew=[];closeRepair()}
-const thumbs=ids=>ids&&ids.length?`<div class="ths">${ids.map(id=>photoSrc(id)?`<img class="rth" data-pv="${id}" src="${photoSrc(id)}" alt="">`:'<span class="rth"></span>').join("")}</div>`:"";
+const thumbs=ids=>ids&&ids.length?`<div class="ths">${ids.map(id=>photoSrc(id)?`<img class="rth" data-pv="${id}" src="${photoSrc(id)}" alt="">`:`<span class="rth" data-phw="${esc(id)}"></span>`).join("")}</div>`:"";
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-pv]");if(t&&t.tagName==="IMG"&&t.getAttribute("src")){e.stopPropagation();e.preventDefault();$("lbi").src=t.getAttribute("src");$("lbc").textContent=t.dataset.cap||"";$("lb").classList.remove("hide");return}if(e.target.closest&&e.target.closest("#lb"))$("lb").classList.add("hide")},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.add("hide")});
 
@@ -1691,7 +1698,7 @@ function homeAlerts(){const t=today(),A=[],pl=(n,w)=>n+" "+w+(n===1?"":"s");
   a.innerHTML=dayH+`<h4>Events this month</h4>`+(es.map(e=>{const d=new Date((e.start<from?from:e.start)+"T00:00:00Z");return`<button class="ag" type="button" data-go="${e.id}"><div class="dt"><b>${d.getUTCDate()}</b><small>${d.toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"})}</small></div><div class="bar2" style="background:hsl(${hue(e.id)} 45% 40%)"></div><div class="tx"><b>${esc(e.name)}</b><span>${esc(e.client||"")}${e.venue?" · "+esc(e.venue):""}${e.end!==e.start?" · until "+esc(e.end):""}</span></div></button>`}).join("")||'<p class="mu">No events this month.</p>')}
  /* label table cells for the phone card layout */
  let lt=0;const labelTables=()=>{document.querySelectorAll("table:not(.avt)").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());if(!h.length)return;t.querySelectorAll("tbody tr").forEach(r=>{[...r.children].forEach((c,i)=>{if(c.tagName==="TD"){if(h[i]&&c.dataset.l!==h[i])c.dataset.l=h[i];const tx=c.textContent.trim();if(!tx&&!c.querySelector("img,input,button,select,.th,.nm,.pill"))c.dataset.e="1";else delete c.dataset.e}})})})};
- new MutationObserver(()=>{clearTimeout(lt);lt=setTimeout(()=>{labelTables();updBar()},40)}).observe(document.querySelector(".bd2"),{childList:true,subtree:true});labelTables();
+ new MutationObserver(ms=>{/* new rows get their labels before they are shown */if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.nodeName==="TR"||n.querySelector("tr")))))labelTables();clearTimeout(lt);lt=setTimeout(()=>{labelTables();updBar()},40)}).observe(document.querySelector(".bd2"),{childList:true,subtree:true});labelTables();
  addEventListener("resize",updBar);
  /* phone opens on Home */
  if(isPhone())setTimeout(()=>{showTab("home");renderHome();updBar()},60)}
@@ -2107,8 +2114,9 @@ $("fev").onsubmit=async e=>{e.preventDefault();
  await put("events",id,{name:$("evn").value.trim(),client:$("evc").value.trim(),start:$("evs").value,end:$("eve").value,reservations:{},invoice:evInv.number,invoiceKey:evInv.id});
  $("evo").classList.add("hide");showEvent(id)};
 
-const APP_VERSION="1.31.0";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
+const APP_VERSION="1.31.1";const _lc=String.prototype.localeCompare;String.prototype.localeCompare=function(o,l,opt){return _lc.call(this,o,l||undefined,opt||{numeric:true,sensitivity:"base"})};
 const CHANGES=[
+ ["1.31.1","28 Dec 2026",["Lists no longer blink or redraw while photos load: each photo appears in its place","The labels under each item stay on screen","A sync redraws the lists only when something changed"]],
  ["1.31.0","26 Dec 2026",["New Tasks page: late, today and coming tasks in one list or board. Mark done, filter by person, select many","Home: tapping late tasks opens them","The menu is in groups: Stock, Events and Business","Deleting an event also deletes its tasks"]],
  ["1.30.0","26 Dec 2026",["Works offline: after you sign in, the app downloads everything to the device by itself, photos included. Home and Settings show the progress","New app icon: stacked boxes"]],
  ["1.29.0","26 Dec 2026",["Inventory on the phone: shorter rows, so more items fit on the screen","Repairs and movements: one item box with photos and a search, and no item is chosen until you pick one","Home: upcoming events are now near the top","Event on the phone: Delete moved into the three-dot menu, and short items show in red","Picklists: the dispatch button now says what it does","Calendar on the phone: the row with the day names is slim"]],
